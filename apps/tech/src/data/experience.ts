@@ -1,3 +1,5 @@
+import spotlitLogo from '@/assets/experience/spotlit.svg';
+
 export interface Experience {
   company: string;
   role: string;
@@ -10,6 +12,19 @@ export interface Experience {
 }
 
 const experience: Experience[] = [
+  {
+    company: 'Spotlit',
+    role: 'Product Management Intern',
+    start: '2026-11',
+    end: null,
+    url: 'https://www.usespotlit.ai/',
+    logo: spotlitLogo,
+    highlights: [
+      "Build systems that remove manual work from the team's day, so the same effort turns into more output and faster growth",
+      'Manage and design the product end to end, from user flows to the interface, and improve the experience based on how people use it',
+      'Build scalable systems that hold up as usage grows and help growth compound across channels',
+    ],
+  },
   {
     company: 'Aevrin',
     role: 'Co-Founder, R&D and Head of Growth',
