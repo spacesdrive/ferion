@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+﻿import { useEffect, useRef } from 'react';
 
 export interface SiteClipProps {
   // the clip's path without its extension: <base>.mp4 and its still, <base>.webp, sit side by side
@@ -8,7 +8,7 @@ export interface SiteClipProps {
 }
 
 // raise this whenever the clips are filmed again, so browsers fetch the new files instead of their cached ones
-const CLIP_VERSION = 2;
+const CLIP_VERSION = 3;
 
 // a silent loop of a site's hero, played only while it is on screen; with reduced motion it stays a still
 export default function SiteClip({ base, name, imagePosition = '50% 0%' }: SiteClipProps) {
