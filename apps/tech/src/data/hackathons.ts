@@ -24,7 +24,7 @@ const hackathons: Hackathon[] = [
     placement: null,
     project: 'AgentShield',
     description:
-      'AgentShield runs adversarial safety checks on agent endpoints, creates a tamper resistant proof of the result and records the score through ERC 8004 style validation.',
+      'AgentShield runs safety checks against agent endpoints, makes a tamper-resistant proof of the result and records the score through ERC-8004 style validation.',
     photo: monadBlitzPhoto,
   },
   {
@@ -34,7 +34,7 @@ const hackathons: Hackathon[] = [
     result: 'Second Place',
     placement: 2,
     project: 'Aegis AI',
-    description: 'Pitched our idea to the judges Saad Jamal, Rishav Agarwal and Abhimanyu Saxena.',
+    description: 'Pitched Aegis AI to the judges Saad Jamal, Rishav Agarwal and Abhimanyu Saxena.',
     photo: launchPadPhoto,
   },
   {
@@ -45,7 +45,7 @@ const hackathons: Hackathon[] = [
     placement: 3,
     project: 'Aegis AI',
     description:
-      'Built the MVP of Aegis AI, helping businesses secure AI chatbots through automated testing for jailbreaks, prompt injections, data leaks, policy violations, and harmful outputs.',
+      'Built the first version of Aegis AI. It tests AI chatbots for jailbreaks, prompt injections, data leaks, policy violations and harmful outputs.',
     photo: campusFundPhoto,
   },
   {
@@ -56,7 +56,7 @@ const hackathons: Hackathon[] = [
     placement: 2,
     project: 'Deepfake Detection System',
     description:
-      'Built a Deepfake detection pipeline that allows you to train your own model and run inference on images (and extend to videos).',
+      'Built a deepfake detection pipeline where you train your own model and run it on images, with room to extend it to video.',
     photo: auraversePhoto,
   },
 ];

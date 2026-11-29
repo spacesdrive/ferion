@@ -6,7 +6,9 @@ import ProjectCard from '@/components/projects/ProjectCard';
 import Container from '@/components/layout/Container';
 import projects from '@/data/projects';
 
-// the projects as a prototype flow: cards zig-zag down the page, joined by "On click" links
+const NEXT_LABELS = projects.slice(1).map(project => `Next: ${project.title}`);
+
+// the projects as a prototype flow: cards zig-zag down the page, each line naming the next one
 export default function Projects() {
   const areaRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<(HTMLAnchorElement | null)[]>(projects.map(() => null));
@@ -18,13 +20,13 @@ export default function Projects() {
           id="projects"
           index="02"
           label="Projects"
-          intro="AI red teaming, AI commerce, an offline desktop downloader and a self-hosted analytics dashboard."
+          intro="AI security, AI shopping, an offline downloader and a self-hosted dashboard. Click any card to open the live site."
         >
           Things I&apos;ve built
         </LeadHeading>
 
         <div ref={areaRef} className="relative mt-16 flex flex-col gap-14 sm:mt-20 lg:gap-16">
-          <FlowLines areaRef={areaRef} cardsRef={cardsRef} label="On click" />
+          <FlowLines areaRef={areaRef} cardsRef={cardsRef} labels={NEXT_LABELS} />
           {projects.map((project, index) => (
             <Reveal
               key={project.title}

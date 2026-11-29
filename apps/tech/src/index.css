@@ -177,6 +177,36 @@
     scale: 0.98;
   }
 
+  /* on the dark footer: lime at rest, and the fill that spreads in is white */
+  .fill-button[data-tone='lime'] {
+    background: var(--color-lime);
+    color: #0a0a0a;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.45),
+      0 12px 28px -14px rgb(214 255 63 / 0.35);
+  }
+
+  .fill-button[data-tone='lime']::before {
+    background: #ffffff;
+  }
+
+  .fill-button[data-tone='lime'] > span {
+    background: rgb(0 0 0 / 0.08);
+  }
+
+  /* the quiet link in light text, for the dark footer */
+  .quiet-link[data-tone='light'] {
+    color: #f4f4f4;
+  }
+
+  .quiet-link[data-tone='light'] svg {
+    color: #8a8a8a;
+  }
+
+  .quiet-link[data-tone='light']:hover svg {
+    color: #f4f4f4;
+  }
+
   @media (hover: hover) {
     .fill-button:hover {
       color: #0a0a0a;
@@ -385,6 +415,11 @@
     animation: shimmer-sweep 1.6s linear infinite;
   }
 
+  /* a four-point spark that turns and breathes while a reply is being written */
+  .writing-spark {
+    animation: spark-turn 2.4s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+  }
+
   /* streamed words come into focus one after another, the way AI replies arrive */
   .stream-word {
     animation: stream-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -485,9 +520,26 @@
       -webkit-text-fill-color: currentColor;
     }
 
-    .stream-word {
+    .stream-word,
+    .writing-spark {
       animation: none;
     }
+  }
+}
+
+@keyframes spark-turn {
+  0% {
+    rotate: 0deg;
+    scale: 0.82;
+  }
+
+  50% {
+    scale: 1.06;
+  }
+
+  100% {
+    rotate: 180deg;
+    scale: 0.82;
   }
 }
 

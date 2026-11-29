@@ -1,9 +1,10 @@
 import { socials } from '@ferion/profile';
-import { ArrowUp, FileText, MessageCircle } from 'lucide-react';
+import { ArrowRight, ArrowUp } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { LINKS_WITH_WRITING } from '@/components/navigation/navLinks';
 import profile from '@/data/profile';
 import useGuide from '@/hooks/useGuide';
+import FillButton from '@/components/ui/FillButton';
 import { openDirectMessage } from '@/lib/directMessage';
 import Container from './Container';
 import FooterWordmark from './FooterWordmark';
@@ -52,23 +53,19 @@ export default function Footer({ showWriting }: FooterProps) {
             <p className="mt-6 max-w-[44ch] text-base leading-relaxed text-pretty text-[#a3a3a3]">
               The quickest way to reach me is a message. Pick the app you use and write a note, and I&apos;ll take you straight to my DMs.
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => openDirectMessage()}
-                className="btn bg-lime text-[#0a0a0a] hover:bg-[#e4ff7a]"
-              >
-                <MessageCircle className="size-4" aria-hidden="true" />
+            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <FillButton tone="lime" onClick={() => openDirectMessage()}>
                 Send me a message
-              </button>
+              </FillButton>
               <a
                 href={profile.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn border border-white/15 text-[#f4f4f4] hover:border-white/40"
+                data-tone="light"
+                className="quiet-link"
               >
-                <FileText className="size-4" aria-hidden="true" />
-                Resume
+                <span>Read my resume</span>
+                <ArrowRight className="size-4" aria-hidden="true" />
               </a>
             </div>
           </div>

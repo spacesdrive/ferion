@@ -14,11 +14,12 @@ interface Link {
 export interface FlowLinesProps {
   areaRef: RefObject<HTMLElement | null>;
   cardsRef: RefObject<(HTMLElement | null)[]>;
-  label: string;
+  // one short tag per line, where it leads
+  labels: string[];
 }
 
 // prototype links between the cards: each one draws itself as it scrolls into view, a lime dot riding its tip
-export default function FlowLines({ areaRef, cardsRef, label }: FlowLinesProps) {
+export default function FlowLines({ areaRef, cardsRef, labels }: FlowLinesProps) {
   const count = Math.max(0, cardsRef.current.length - 1);
   const links = useRef<Link[]>([]);
 
@@ -109,7 +110,7 @@ export default function FlowLines({ areaRef, cardsRef, label }: FlowLinesProps) 
             <path ref={node => void (link.arrow = node)} className="flow-arrow" style={{ opacity: 0 }} />
             <circle ref={node => void (link.dot = node)} r="5.5" className="flow-dot" style={{ opacity: 0 }} />
             <text ref={node => void (link.tag = node)} className="flow-tag">
-              {label}
+              {labels[index]}
             </text>
           </g>
         );

@@ -1,15 +1,24 @@
-import kinetubeShot from '@/assets/projects/kinetube.webp';
-import luxeShot from '@/assets/projects/luxe.webp';
-import twiligentShot from '@/assets/projects/twiligent.webp';
-import vyraShot from '@/assets/projects/vyra.webp';
+// card images come from Pinterest pins; check each one's rights before relying on it
+//   modelWrecker  https://www.pinterest.com/pin/111816003246433498/
+//   Luxe          https://www.pinterest.com/pin/1102256077573723869/
+//   KineTube      https://www.pinterest.com/pin/1130262837770058474/
+//   Twiligent     https://www.pinterest.com/pin/1125055550701304073/
+import kinetubeImage from '@/assets/projects/kinetube.webp';
+import luxeImage from '@/assets/projects/luxe.webp';
+import modelwreckerImage from '@/assets/projects/modelwrecker.webp';
+import twiligentImage from '@/assets/projects/twiligent.webp';
 
 export interface Project {
   title: string;
   category: string;
-  // one or two lines on what it is, shown under the title
-  description: string;
-  // a screenshot of the live site; the whole card links there, so the address itself never shows
+  // one short line on what it is, under the title
+  summary: string;
+  // what it does, one line each
+  points: string[];
   image: string;
+  // which part of the image stays in view when the card crops it
+  imagePosition: string;
+  // the whole card links to the live site, so the address itself never shows
   href: string;
 }
 
@@ -17,29 +26,57 @@ const projects: Project[] = [
   {
     title: 'modelWrecker',
     category: 'AI Security',
-    description: 'Red teams chatbots, agents and LLM APIs, and maps every finding to a known risk.',
-    image: vyraShot,
+    summary: 'An engine that attacks AI products before attackers do.',
+    points: [
+      'Red teams chatbots, agents and LLM APIs',
+      'Runs on your machine with your own keys',
+      'Gives proof you can replay for every finding',
+      'Maps each finding to OWASP and MITRE ATLAS',
+    ],
+    image: modelwreckerImage,
+    imagePosition: '60% 50%',
     href: 'https://vyra.aevrin.ai/',
   },
   {
     title: 'Luxe',
     category: 'AI Commerce',
-    description: 'An AI commerce storefront with a shopping assistant that streams its answers and finds products by meaning.',
-    image: luxeShot,
+    summary: 'A store with an AI shopping assistant built in.',
+    points: [
+      'Store API on Express, MongoDB and Redis',
+      'Assistant streams answers from Llama 3.3',
+      'Finds products with Pinecone vector search',
+      'Stripe checkout and Cloudinary images',
+    ],
+    image: luxeImage,
+    imagePosition: '50% 55%',
     href: 'https://luxe.spacesdrive.cc',
   },
   {
     title: 'KineTube',
     category: 'Desktop',
-    description: 'An offline desktop downloader for YouTube and Instagram, with transcription that runs on your machine.',
-    image: kinetubeShot,
+    summary: 'An offline downloader for YouTube and Instagram.',
+    points: [
+      'Saves YouTube video in up to 4K',
+      'Downloads Instagram posts, Reels and stories',
+      'Transcribes on your device in 12 languages',
+      'Pause, resume and download in batches',
+    ],
+    image: kinetubeImage,
+    imagePosition: '50% 42%',
     href: 'https://kinetube.ujjwal.fyi',
   },
   {
     title: 'Twiligent',
     category: 'Analytics',
-    description: 'A self-hosted dashboard for YouTube and Instagram analytics.',
-    image: twiligentShot,
+    summary: 'A self-hosted dashboard for YouTube and Instagram.',
+    points: [
+      'YouTube and Instagram stats in one place',
+      'Schedules and publishes Instagram posts',
+      'Replies to comment keywords on its own',
+      'Runs on Cloudflare Workers and Supabase',
+    ],
+    image: twiligentImage,
+    imagePosition: '50% 50%',
     href: 'https://twiligent.ujjwal.fyi',
   },
 ];

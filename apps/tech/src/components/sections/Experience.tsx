@@ -8,7 +8,7 @@ export default function Experience() {
   return (
     <Section id="experience">
       <SectionHeading id="experience" index="01" label="Experience">
-        Where I put in the hours
+        Where I&apos;ve worked
       </SectionHeading>
 
       <div className="focus-list divide-y divide-rule border-y border-rule">

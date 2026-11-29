@@ -17,7 +17,7 @@ export default function Hackathons() {
         id="hackathons"
         index="03"
         label="Hackathons"
-        intro="Placements and mentions from hackathons and pitch competitions across 2025 and 2026."
+        intro="Wins and mentions from hackathons and pitch events in 2025 and 2026."
       >
         Built under pressure
       </SectionHeading>

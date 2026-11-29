@@ -5,6 +5,8 @@ import type { PointerEvent, ReactNode } from 'react';
 export interface FillButtonProps {
   children: ReactNode;
   onClick?: () => void;
+  // ink on light surfaces; lime on the dark footer
+  tone?: 'ink' | 'lime';
   className?: string;
 }
 
@@ -18,13 +20,14 @@ function placeFill(event: PointerEvent<HTMLElement>) {
 }
 
 // the one strong action on a screen: ink, an arrow that nudges forward, and a lime fill on hover
-export default function FillButton({ children, onClick, className }: FillButtonProps) {
+export default function FillButton({ children, onClick, tone = 'ink', className }: FillButtonProps) {
   return (
     <button
       type="button"
       onClick={onClick}
       onPointerEnter={placeFill}
       onPointerLeave={placeFill}
+      data-tone={tone}
       className={cn('fill-button group', className)}
     >
       {children}

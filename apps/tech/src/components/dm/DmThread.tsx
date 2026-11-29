@@ -40,9 +40,12 @@ export default function DmThread({ channel, onClose }: DmThreadProps) {
     const message = draft.trim();
     if (!message) return;
     if (channel.copiesText) copyText(message);
-    setSent(current => [...current, message]);
-    setStatus(channel.afterSend);
-    setDraft('');
+    // clearing the box empties the Send link's address, so wait until the browser has followed it
+    window.setTimeout(() => {
+      setSent(current => [...current, message]);
+      setStatus(channel.afterSend);
+      setDraft('');
+    }, 0);
   };
 
   const pickPreset = (text: string) => {
@@ -76,7 +79,7 @@ export default function DmThread({ channel, onClose }: DmThreadProps) {
               )}
             </li>
           ))}
-          {isWriting && <TypingIndicator muted={theme.muted} />}
+          {isWriting && <TypingIndicator muted={theme.muted} accent={theme.accent} />}
           {sent.map((text, index) => (
             <motion.li
               key={`me-${index}`}

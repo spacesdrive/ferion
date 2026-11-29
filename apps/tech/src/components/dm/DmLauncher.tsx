@@ -134,7 +134,7 @@ export default function DmLauncher() {
         transition={{ type: 'spring', stiffness: 380, damping: 26, delay: 1.2 }}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.94 }}
-        className={`fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-[96] grid size-14 place-items-center rounded-[4px] bg-foreground text-background shadow-[inset_0_1px_0_rgb(255_255_255/0.16),0_18px_40px_-14px_rgb(0_0_0/0.55)] sm:right-6 sm:bottom-6 ${isOpen ? 'max-sm:hidden' : ''}`}
+        className={`fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-[96] grid size-14 place-items-center rounded-[4px] bg-foreground text-background shadow-[inset_0_1px_0_rgb(255_255_255/0.16),0_0_0_1px_rgb(255_255_255/0.1),0_18px_40px_-14px_rgb(0_0_0/0.55)] sm:right-6 sm:bottom-6 ${isOpen ? 'max-sm:hidden' : ''}`}
       >
         {/* both icons share one cell, so swapping them never changes the button's size */}
         <AnimatePresence initial={false} mode="popLayout">
