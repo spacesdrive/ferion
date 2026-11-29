@@ -18,6 +18,40 @@ export interface FlowLinesProps {
   labels: string[];
 }
 
+interface Route {
+  startX: number;
+  startY: number;
+  endX: number;
+  endY: number;
+  shape: string;
+  // true when the line leaves from a card's side, false when it leaves from its bottom
+  isSide: boolean;
+}
+
+// where a link runs from one card to the next, in the flow area's own coordinates
+function routeLink(from: DOMRect, to: DOMRect, box: DOMRect, isWide: boolean): Route {
+  const endX = to.left + to.width / 2 - box.left;
+  const endY = to.top - box.top - 9;
+  // the side route only shows when the next card's middle lies past this card's edge; otherwise it hides behind the card
+  const center = to.left + to.width / 2;
+  const isClear = center > from.right || center < from.left;
+  if (isWide && isClear) {
+    // side by side: leave from the side that faces the next card, then bend down into its top
+    const startX = (from.left < to.left ? from.right : from.left) - box.left;
+    const startY = from.top + from.height / 2 - box.top;
+    const shape = `M${startX},${startY} C${endX},${startY} ${endX},${startY} ${endX},${endY}`;
+    return { startX, startY, endX, endY, shape, isSide: true };
+  }
+  // stacked or overlapping: leave from the bottom and curve through the gap into the next card's top
+  const startX = from.left + from.width / 2 - box.left;
+  const startY = from.bottom - box.top;
+  const middle = (startY + endY) / 2;
+  const shape = isWide
+    ? `M${startX},${startY} C${startX},${middle} ${endX},${middle} ${endX},${endY}`
+    : `M${startX},${startY} L${endX},${endY}`;
+  return { startX, startY, endX, endY, shape, isSide: false };
+}
+
 // prototype links between the cards: each one draws itself as it scrolls into view, a lime dot riding its tip
 export default function FlowLines({ areaRef, cardsRef, labels }: FlowLinesProps) {
   const count = Math.max(0, cardsRef.current.length - 1);
@@ -42,21 +76,7 @@ export default function FlowLines({ areaRef, cardsRef, labels }: FlowLinesProps)
         const to = cards[index + 1]?.getBoundingClientRect();
         if (!from || !to || !link.path) return;
 
-        const endX = to.left + to.width / 2 - box.left;
-        const endY = to.top - box.top - 9;
-        let startX: number;
-        let startY: number;
-        let shape: string;
-        if (isWide) {
-          // leave from the side that faces the next card, then bend down into its top
-          startX = (from.left < to.left ? from.right : from.left) - box.left;
-          startY = from.top + from.height / 2 - box.top;
-          shape = `M${startX},${startY} C${endX},${startY} ${endX},${startY} ${endX},${endY}`;
-        } else {
-          startX = from.left + from.width / 2 - box.left;
-          startY = from.bottom - box.top;
-          shape = `M${startX},${startY} L${endX},${endY}`;
-        }
+        const { startX, startY, endX, endY, shape, isSide } = routeLink(from, to, box, isWide);
         link.path.setAttribute('d', shape);
 
         // how far the line has drawn: from nothing as its start reaches 72% down the screen, to whole
@@ -79,9 +99,11 @@ export default function FlowLines({ areaRef, cardsRef, labels }: FlowLinesProps)
 
         if (link.tag) {
           const tagWidth = link.tag.getComputedTextLength();
-          const tagX = isWide ? (endX > startX ? startX + 14 : startX - 14 - tagWidth) : startX + 12;
+          // the tag sits beside the start, on the side the line does not bend towards
+          const goesRight = endX > startX;
+          const tagX = !isWide ? startX + 12 : goesRight === isSide ? startX + 14 : startX - 14 - tagWidth;
           link.tag.setAttribute('x', `${tagX}`);
-          link.tag.setAttribute('y', `${isWide ? startY - 10 : startY + 18}`);
+          link.tag.setAttribute('y', `${isWide && isSide ? startY - 10 : startY + 22}`);
         }
       });
       frame = requestAnimationFrame(draw);

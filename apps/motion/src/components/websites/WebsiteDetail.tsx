@@ -3,12 +3,13 @@ import { Globe } from 'lucide-react';
 import ButtonIcon from '@/components/layout/ButtonIcon';
 import { pages } from '@/data/navigation';
 import type { Site } from '@/types/content';
+import SiteClip from './SiteClip';
 
 export interface WebsiteDetailProps {
   site: Site;
 }
 
-// one website's page: the name and type on the left, the story on the right, then the full first screen
+// one website's page: the name and type on the left, the story on the right, then its hero scrolling
 export default function WebsiteDetail({ site }: WebsiteDetailProps) {
   const host = new URL(site.url).host;
 
@@ -35,13 +36,9 @@ export default function WebsiteDetail({ site }: WebsiteDetailProps) {
       </Reveal>
 
       <Reveal className="mt-12 overflow-hidden rounded-3xl border border-line bg-card p-2.5 sm:p-3">
-        <img
-          src={site.image}
-          alt={`Screenshot of the first screen of ${site.name}`}
-          width="1440"
-          height="900"
-          className="aspect-[16/10] w-full rounded-xl object-cover"
-        />
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl">
+          <SiteClip base={site.clip} name={site.name} />
+        </div>
       </Reveal>
     </article>
   );

@@ -15,7 +15,7 @@ export default function SiteFlow({ sites }: SiteFlowProps) {
   const labels = sites.slice(1).map(site => `Next: ${site.name}`);
 
   return (
-    <div ref={areaRef} className="relative mt-14 flex flex-col gap-14 lg:gap-16">
+    <div ref={areaRef} className="relative mt-14 flex flex-col gap-24 lg:gap-36">
       <FlowLines areaRef={areaRef} cardsRef={cardsRef} labels={labels} />
       {sites.map((site, index) => (
         <Reveal
