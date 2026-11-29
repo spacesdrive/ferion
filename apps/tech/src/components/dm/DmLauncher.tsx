@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { FaInstagram, FaLinkedinIn, FaRedditAlien, FaWhatsapp, FaXTwitter } from 'react-icons/fa6';
 import { findChannel, type ChannelId } from '@/data/directMessages';
+import useHeroInView from '@/hooks/useHeroInView';
 import { DM_OPEN_EVENT } from '@/lib/directMessage';
 import DmThread from './DmThread';
 
@@ -24,6 +25,9 @@ export default function DmLauncher() {
   const launcherRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const channel = findChannel(channelId);
+  // the button waits off screen beside the hero, so it never sits on top of the portrait
+  const isHeroInView = useHeroInView();
+  const isShown = isOpen || !isHeroInView;
 
   const open = (id?: ChannelId) => {
     if (id) setChannelId(id);
@@ -129,9 +133,10 @@ export default function DmLauncher() {
         onClick={() => (isOpen ? close() : open())}
         aria-label={isOpen ? 'Close chat' : 'Message me'}
         aria-expanded={isOpen}
-        initial={{ opacity: 0, scale: 0.6 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ type: 'spring', stiffness: 380, damping: 26, delay: 1.2 }}
+        inert={!isShown}
+        initial={false}
+        animate={isShown ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.8, y: 24 }}
+        transition={{ type: 'spring', stiffness: 380, damping: 28 }}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.94 }}
         className={`fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-[96] grid size-14 place-items-center rounded-[4px] bg-foreground text-background shadow-[inset_0_1px_0_rgb(255_255_255/0.16),0_0_0_1px_rgb(255_255_255/0.1),0_18px_40px_-14px_rgb(0_0_0/0.55)] sm:right-6 sm:bottom-6 ${isOpen ? 'max-sm:hidden' : ''}`}

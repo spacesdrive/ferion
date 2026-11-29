@@ -87,26 +87,30 @@ export default function PostFolder(props: PostFolderProps) {
         {post.reading_minutes && <span className="shrink-0 opacity-70">{post.reading_minutes} min read</span>}
       </div>
 
-      <h3 className="mt-4 line-clamp-3 text-[clamp(1.15rem,2.4vw,1.5rem)] leading-[1.25] font-medium tracking-[-0.02em] text-balance">
-        {post.title}
-      </h3>
-      {post.excerpt && (
-        <p className="mt-3 line-clamp-2 text-[15px] leading-relaxed text-pretty opacity-75 sm:line-clamp-3">
-          {post.excerpt}
-        </p>
-      )}
-
-      {post.cover_url && (
-        <div className="relative mt-4 min-h-0 flex-1 overflow-hidden rounded-[3px] bg-black/10">
-          <img
-            src={post.cover_url}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-0 size-full object-cover"
-          />
+      {/* the words on the left and the cover beside them, so the picture always gets its own room */}
+      <div className="mt-4 grid min-h-0 flex-1 gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.75fr)]">
+        <div className="flex min-w-0 flex-col gap-3">
+          <h3 className="line-clamp-3 text-[clamp(1.1rem,2.2vw,1.4rem)] leading-[1.25] font-medium tracking-[-0.02em] text-balance">
+            {post.title}
+          </h3>
+          {post.excerpt && (
+            <p className="line-clamp-2 text-[15px] leading-relaxed text-pretty opacity-75 sm:line-clamp-4">
+              {post.excerpt}
+            </p>
+          )}
         </div>
-      )}
+        {post.cover_url && (
+          <div className="relative min-h-28 overflow-hidden rounded-[3px] bg-black/10 max-sm:h-24 max-sm:min-h-0 max-sm:shrink-0">
+            <img
+              src={post.cover_url}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 size-full object-cover"
+            />
+          </div>
+        )}
+      </div>
 
       <div className="mt-auto pt-4">
         <div className="mb-4 h-px opacity-40" style={{ background: tone.text }} />

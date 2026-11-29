@@ -1,8 +1,8 @@
 // card images come from Pinterest pins; check each one's rights before relying on it
-//   modelWrecker  https://www.pinterest.com/pin/111816003246433498/
+//   modelWrecker  https://www.pinterest.com/pin/920001030159736817/ (a still of Marvel's Ultron)
 //   Luxe          https://www.pinterest.com/pin/1102256077573723869/
-//   KineTube      https://www.pinterest.com/pin/1130262837770058474/
-//   Twiligent     https://www.pinterest.com/pin/1125055550701304073/
+//   KineTube      https://www.pinterest.com/pin/4605071444286088576/ (illustration by The Epoch Times)
+//   Twiligent     https://www.pinterest.com/pin/965599976383584966/
 import kinetubeImage from '@/assets/projects/kinetube.webp';
 import luxeImage from '@/assets/projects/luxe.webp';
 import modelwreckerImage from '@/assets/projects/modelwrecker.webp';
@@ -34,7 +34,7 @@ const projects: Project[] = [
       'Maps each finding to OWASP and MITRE ATLAS',
     ],
     image: modelwreckerImage,
-    imagePosition: '60% 50%',
+    imagePosition: '45% 35%',
     href: 'https://vyra.aevrin.ai/',
   },
   {
@@ -62,7 +62,7 @@ const projects: Project[] = [
       'Pause, resume and download in batches',
     ],
     image: kinetubeImage,
-    imagePosition: '50% 42%',
+    imagePosition: '45% 50%',
     href: 'https://kinetube.ujjwal.fyi',
   },
   {
@@ -76,7 +76,7 @@ const projects: Project[] = [
       'Runs on Cloudflare Workers and Supabase',
     ],
     image: twiligentImage,
-    imagePosition: '50% 50%',
+    imagePosition: '48% 50%',
     href: 'https://twiligent.ujjwal.fyi',
   },
 ];

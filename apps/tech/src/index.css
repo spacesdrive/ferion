@@ -636,3 +636,14 @@ html.dark {
     scrollbar-color: var(--scroll-thumb) transparent;
   }
 }
+
+/* the theme switch: the new page grows in a circle from the toggle, so the old view stays still underneath */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 1;
+}

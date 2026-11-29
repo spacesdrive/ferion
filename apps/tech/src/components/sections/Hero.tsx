@@ -116,7 +116,7 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, delay: 0.35, ease: EASE }}
-          className="mx-auto w-full max-w-[24rem] pt-7 lg:max-w-none"
+          className="mx-auto w-full max-w-[24rem] pt-7 lg:mr-0 lg:w-[min(100%,calc((100svh-19rem)*0.8))] lg:max-w-none"
         >
           <PortraitFrame
             src={portrait}
