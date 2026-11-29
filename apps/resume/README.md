@@ -23,6 +23,7 @@ browser's print preview to check the page count.
 
 ## Deploying
 
-Pushes to `main` that touch this folder run `.github/workflows/deploy-resume.yml`. It prints the page to
-`Ujjwal_Kumar_Rai_Resume.pdf` with headless Chrome, then deploys the folder to the `resume` Cloudflare Pages project.
+Pushes to `main` that touch this folder run `.github/workflows/deploy-resume.yml`. It stamps the commit id on every script link,
+so a release never shows cached scripts from the last one, prints the page to `Ujjwal_Kumar_Rai_Resume.pdf` with
+headless Chrome, then deploys the folder to the `resume` Cloudflare Pages project.
 The PDF is not committed (see `.gitignore`); on a local preview the PDF option falls back to the browser's Save as PDF.

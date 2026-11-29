@@ -17,6 +17,16 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # the scripts keep fixed names and Cloudflare caches them for hours, so every release points at
+      # its own copies: the commit id goes on each script link, and the page itself is never cached
+      - name: Stamp this release on the script links
+        working-directory: apps/resume
+        run: |
+          v="${GITHUB_SHA::8}"
+          sed -i "s#\./app\.js\"#./app.js?v=$v\"#" index.html
+          find . -name '*.js' -exec sed -i -E "s#from '(\.{1,2}/[^']+\.js)'#from '\1?v=$v'#g" {} +
+          grep -q "app.js?v=$v" index.html
+
       # the PDF download is printed from the same HTML page, so the two can never drift apart
       - name: Print the resume to PDF
         working-directory: apps/resume
