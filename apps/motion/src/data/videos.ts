@@ -11,7 +11,7 @@ function video(
   return { slug, title, aspect, software, format, src: `/videos/${slug}.mp4`, poster: `/videos/${slug}.webp` };
 }
 
-// newest first: the home page shows the newest 16:9 film and then the pinned ones, the work page shows all
+// newest first: the work page shows all, the home page picks its films in sections/Work.tsx
 const videos: Video[] = [
   video('intro-recreation', 'More than a motion designer', '1:1', ['davinci-resolve'], 'Recreation'),
   video('twiligent-launch-film', 'Twiligent launch film', '16:9', ['davinci-resolve', 'claude-design'], 'Launch film'),
@@ -42,20 +42,11 @@ const videos: Video[] = [
   ),
   video('aevrin-launch-film', 'Aevrin launch film', '16:9', ['davinci-resolve', 'claude-design'], 'Launch film'),
   video('twiligent-launch', 'Twiligent launch', '16:9', ['after-effects', 'claude-design'], 'Launch film'),
-  {
-    ...video('vyra-launch', 'Vyra launch', '16:9', ['davinci-resolve', 'claude-design'], 'Launch film'),
-    isPinned: true,
-  },
+  video('vyra-launch', 'Vyra launch', '16:9', ['davinci-resolve', 'claude-design'], 'Launch film'),
   video('varq-launch', 'Varq launch', '16:9', ['after-effects', 'davinci-resolve', 'claude-design'], 'Launch film'),
-  {
-    ...video('aevrin-launch-motion', 'Aevrin launch motion graphics', '16:9', ['davinci-resolve'], 'Launch film'),
-    isPinned: true,
-  },
+  video('aevrin-launch-motion', 'Aevrin launch motion graphics', '16:9', ['davinci-resolve'], 'Launch film'),
   video('aevrin-logo-shine', 'Aevrin logo shine', '9:16', ['davinci-resolve'], 'Logo animation'),
-  {
-    ...video('meta-cognition-launch', 'Meta Cognition launch', '16:9', ['davinci-resolve'], 'Launch film'),
-    isPinned: true,
-  },
+  video('meta-cognition-launch', 'Meta Cognition launch', '16:9', ['davinci-resolve'], 'Launch film'),
   video('scroll-animation-reel', 'How to make a $5,000 scroll animation', '9:16', ['davinci-resolve'], 'Reel'),
   video('desktop-cat-reel', 'A pixel cat on your desktop', '9:16', ['davinci-resolve'], 'Reel'),
   video('aegis-ai-launch', 'Aegis AI launch', '16:9', ['davinci-resolve'], 'Launch film'),

@@ -17,12 +17,12 @@ function describeFilter(count: number, toolName: string | null): string {
 
 export interface WorkPreview {
   aspect: Video['aspect'];
-  latestCount: number;
+  featuredSlugs: readonly string[];
   total: number;
 }
 
 export interface WorkBrowserProps {
-  // the home page shows one short row with no title: the newest few, then the pinned ones
+  // the home page shows one short row with no title: the featured films in order
   preview?: WorkPreview;
 }
 
@@ -50,7 +50,7 @@ export default function WorkBrowser({ preview }: WorkBrowserProps) {
           <VideoRow
             videos={previewOrder(
               shown.filter(video => video.aspect === preview.aspect),
-              preview.latestCount,
+              preview.featuredSlugs,
               preview.total,
             )}
             aspect={preview.aspect}

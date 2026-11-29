@@ -7,10 +7,9 @@ export function filterVideos(videos: Video[], filter: WorkFilter): Video[] {
   return videos.filter(video => video.software.includes(filter));
 }
 
-// the newest few first, then the pinned ones, then the rest to fill up to `total`; every group stays newest first
-export function previewOrder(videos: Video[], latestCount: number, total: number): Video[] {
-  const latest = videos.filter(video => !video.isPinned).slice(0, latestCount);
-  const pinned = videos.filter(video => video.isPinned);
-  const rest = videos.filter(video => !video.isPinned && !latest.includes(video));
-  return [...latest, ...pinned, ...rest].slice(0, total);
+// the featured videos in the order given, then the rest newest first to fill up to `total`
+export function previewOrder(videos: Video[], featuredSlugs: readonly string[], total: number): Video[] {
+  const featured = featuredSlugs.flatMap(slug => videos.filter(video => video.slug === slug));
+  const rest = videos.filter(video => !featured.includes(video));
+  return [...featured, ...rest].slice(0, total);
 }

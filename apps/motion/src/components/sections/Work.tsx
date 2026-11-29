@@ -6,8 +6,12 @@ import WorkBrowser from '@/components/work/WorkBrowser';
 import { pages } from '@/data/navigation';
 import videos from '@/data/videos';
 
-// one row of 16:9 films: the newest, then the pinned launches; the rest live on the work page
-const HOME_PREVIEW = { aspect: '16:9', latestCount: 1, total: 4 } as const;
+// one row of 16:9 films in this order; the rest live on the work page
+const HOME_PREVIEW = {
+  aspect: '16:9',
+  featuredSlugs: ['vyra-launch', 'meta-cognition-launch', 'twiligent-launch-film', 'aevrin-launch-motion'],
+  total: 4,
+} as const;
 
 export default function Work() {
   return (

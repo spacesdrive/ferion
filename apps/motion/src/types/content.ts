@@ -20,8 +20,6 @@ export interface Video {
   software: SoftwareId[];
   // what kind of piece it is, shown as a badge on the card: Reel, Launch film, Explainer
   format: string;
-  // always in the home page's short row, right after the newest videos
-  isPinned?: boolean;
 }
 
 export interface Site {
