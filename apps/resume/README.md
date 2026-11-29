@@ -14,6 +14,7 @@ JSON (the [JSON Resume](https://jsonresume.org) schema) or CSV.
 | `docx/` | Builds the Word download as a real `.docx`: `build.js` lays out the sections, `parts.js` holds the styles and package files, `zip.js` packs them |
 | `app.js` | Renders the sheet and wires up the Download menu |
 | `index.html` | The page, its styles and the print styles that make the PDF one clean A4 page |
+| `_headers` | Tells browsers to check for a newer copy on every visit, so an edit shows up straight away |
 
 ## Updating the resume
 

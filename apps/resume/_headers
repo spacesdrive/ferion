@@ -1,0 +1,4 @@
+# the page, its scripts and the downloads have fixed names, so browsers check for a newer copy on every visit
+# (a quick 304 when nothing changed) instead of showing a stale resume for hours
+/*
+  Cache-Control: public, max-age=0, must-revalidate
