@@ -7,6 +7,9 @@ export interface SiteClipProps {
   imagePosition?: string;
 }
 
+// raise this whenever the clips are filmed again, so browsers fetch the new files instead of their cached ones
+const CLIP_VERSION = 2;
+
 // a silent loop of a site's hero, played only while it is on screen; with reduced motion it stays a still
 export default function SiteClip({ base, name, imagePosition = '50% 0%' }: SiteClipProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -28,7 +31,7 @@ export default function SiteClip({ base, name, imagePosition = '50% 0%' }: SiteC
   return (
     <video
       ref={videoRef}
-      poster={`${base}.webp`}
+      poster={`${base}.webp?v=${CLIP_VERSION}`}
       muted
       loop
       playsInline
@@ -37,7 +40,7 @@ export default function SiteClip({ base, name, imagePosition = '50% 0%' }: SiteC
       className="absolute inset-0 size-full object-cover"
       style={{ objectPosition: imagePosition }}
     >
-      <source src={`${base}.mp4`} type="video/mp4" />
+      <source src={`${base}.mp4?v=${CLIP_VERSION}`} type="video/mp4" />
     </video>
   );
 }
