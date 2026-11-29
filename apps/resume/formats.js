@@ -7,7 +7,7 @@ export function toMarkdown(r) {
     `# ${r.name}`,
     '',
     `${r.title}  `,
-    `${r.location} · ${r.email} · ${r.links.map(link => link.url).join(' · ')}`,
+    `${r.location} | ${r.email} | ${r.links.map(link => link.url).join(' | ')}`,
     '',
     '## Summary',
     '',

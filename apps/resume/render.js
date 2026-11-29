@@ -8,11 +8,11 @@ const list = items => `<ul>${items.map(item => `<li>${escape(item)}</li>`).join(
 const section = (title, body) => `<section><h2>${title}</h2>${body}</section>`;
 
 function header(r) {
-  const links = r.links.map(link => `<a href="${link.url}">${escape(link.label)}</a>`).join('<span aria-hidden="true"> · </span>');
+  const links = r.links.map(link => `<a href="${link.url}">${escape(link.label)}</a>`).join('<span class="sep"> | </span>');
   return `<header>
     <h1>${escape(r.name)}</h1>
     <p class="title">${escape(r.title)}</p>
-    <p class="contact">${escape(r.location)}<span aria-hidden="true"> · </span><a href="mailto:${r.email}">${escape(r.email)}</a><span aria-hidden="true"> · </span>${links}</p>
+    <p class="contact">${escape(r.location)}<span class="sep"> | </span><a href="mailto:${r.email}">${escape(r.email)}</a><span class="sep"> | </span>${links}</p>
   </header>`;
 }
 
