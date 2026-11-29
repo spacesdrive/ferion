@@ -1,3 +1,5 @@
+import twiligentLogo from '@/assets/projects/twiligent.svg';
+
 export type ProjectLinkType = 'source' | 'live';
 
 export interface Project {
@@ -38,11 +40,8 @@ const projects: Project[] = [
   {
     title: 'Twiligent',
     category: 'Analytics',
-    logo: 'https://raw.githubusercontent.com/spacesdrive/twiligent/main/frontend/public/logo.png',
-    links: [
-      { type: 'source', href: 'https://github.com/spacesdrive/twiligent' },
-      { type: 'live', href: 'https://twiligent.spacesdrive.cc' },
-    ],
+    logo: twiligentLogo,
+    links: [{ type: 'live', href: 'https://twiligent.spacesdrive.cc' }],
   },
 ];
 
