@@ -28,7 +28,7 @@ const experience: Experience[] = [
   {
     company: 'Aevrin',
     role: 'Co-Founder, R&D and Head of Growth',
-    start: '2026-02',
+    start: '2026-03',
     end: null,
     url: 'https://aevrin.ai/',
     logo: 'https://aevrin.ai/apple-touch-icon.png',
@@ -41,7 +41,7 @@ const experience: Experience[] = [
   },
   {
     company: 'Runable',
-    role: 'Growth Intern',
+    role: 'GTM Intern',
     start: '2025-09',
     end: '2026-08',
     url: 'https://runable.com',

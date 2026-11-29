@@ -38,7 +38,7 @@ const projects: Project[] = [
     category: 'Analytics',
     description: 'A self-hosted dashboard for YouTube and Instagram analytics.',
     logo: twiligentLogo,
-    links: [{ type: 'live', href: 'https://twiligent.spacesdrive.cc' }],
+    links: [{ type: 'live', href: 'https://twiligent.ujjwal.fyi' }],
   },
 ];
 
