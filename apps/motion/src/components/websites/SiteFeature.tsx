@@ -1,3 +1,4 @@
+import { Globe } from 'lucide-react';
 import { websitePath } from '@/data/navigation';
 import type { Site } from '@/types/content';
 
@@ -38,7 +39,7 @@ export default function SiteFeature({ site, position }: SiteFeatureProps) {
         </div>
         <div className="flex items-center gap-3">
           <span className="flex items-center gap-2 rounded-md bg-mist px-3 py-1.5 text-sm">
-            <span aria-hidden="true" className="size-2 rounded-full bg-sky" />
+            <Globe aria-hidden="true" className="size-4 shrink-0 text-sky" />
             {site.category}
           </span>
           {/* a real link raised above the card's own, so a hover effect on it can never swallow the click */}

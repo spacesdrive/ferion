@@ -1,3 +1,4 @@
+import { ChevronRight, Radio } from 'lucide-react';
 import type { Experience } from '@/data/experience';
 import { formatDuration, formatMonth } from '@/lib/formatDate';
 
@@ -25,10 +26,7 @@ export default function ExperienceItem({ item }: ExperienceItemProps) {
           </div>
           {isCurrent && (
             <span className="ink-pill px-2.5 py-1 font-mono text-[11px] font-medium tracking-[0.08em] uppercase">
-              <span className="relative flex size-1.5" aria-hidden="true">
-                <span className="absolute inset-0 animate-ping rounded-full bg-foreground opacity-50 motion-reduce:animate-none" />
-                <span className="relative size-1.5 rounded-full bg-foreground" />
-              </span>
+              <Radio aria-hidden="true" className="size-3.5 shrink-0" />
               Now
             </span>
           )}
@@ -65,10 +63,8 @@ export default function ExperienceItem({ item }: ExperienceItemProps) {
 
       <ul className="flex flex-col gap-3 border-t border-rule pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
         {item.highlights.map(point => (
-          <li
-            key={point}
-            className="relative pl-5 text-[16px] leading-[1.65] text-pretty text-body before:absolute before:top-[0.62em] before:left-0 before:size-[7px] before:rounded-full before:bg-foreground"
-          >
+          <li key={point} className="flex gap-2.5 text-[16px] leading-[1.65] text-pretty text-body">
+            <ChevronRight aria-hidden="true" className="mt-[0.3em] size-4 shrink-0 text-foreground" />
             {point}
           </li>
         ))}
