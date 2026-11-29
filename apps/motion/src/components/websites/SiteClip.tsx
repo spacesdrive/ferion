@@ -17,15 +17,27 @@ export default function SiteClip({ base, name, imagePosition = '50% 0%' }: SiteC
   useEffect(() => {
     const video = videoRef.current;
     if (!video || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const observer = new IntersectionObserver(
+
+    // the file starts downloading a screen ahead, so it is ready by the time it scrolls in
+    const loader = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting) void video.play().catch(() => undefined);
-        else video.pause();
+        if (!entry?.isIntersecting) return;
+        video.preload = 'auto';
+        loader.disconnect();
       },
-      { threshold: 0.25 },
+      { rootMargin: '100% 0px' },
     );
-    observer.observe(video);
-    return () => observer.disconnect();
+    // and it plays the moment any of it shows, from its first frame
+    const player = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) void video.play().catch(() => undefined);
+      else video.pause();
+    });
+    loader.observe(video);
+    player.observe(video);
+    return () => {
+      loader.disconnect();
+      player.disconnect();
+    };
   }, []);
 
   return (
