@@ -16,7 +16,7 @@ export default function Showreel() {
   return (
     <section aria-labelledby="showreel-heading" className="scroll-mt-24 pt-[clamp(2rem,5vw,4rem)]">
       <Container>
-        <Reveal className="grid items-center gap-10 rounded-[2.5rem] border border-line bg-mist p-4 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14">
+        <Reveal className="grid items-center gap-10 rounded-4xl border border-line bg-mist p-4 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14">
           <div className="order-2 flex flex-col items-start gap-6 px-2 pb-4 sm:px-4 lg:order-1 lg:pb-0">
             <span className="eyebrow">/ Watch first</span>
             <h2

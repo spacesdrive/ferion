@@ -9,7 +9,7 @@ export interface FilterChipsProps {
   onChange: (filter: WorkFilter) => void;
 }
 
-const CHIP = 'inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors';
+const CHIP = 'inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition-colors';
 const ACTIVE = 'border-lime bg-lime text-night';
 const IDLE = 'border-line bg-card hover:border-ink';
 

@@ -69,7 +69,7 @@ export default function FolderFront({
         {tags.map(tag => (
           <span
             key={tag}
-            className="h-6 rounded-full border px-2.5 py-0.5 text-xs leading-5 whitespace-nowrap backdrop-blur-[7px]"
+            className="h-6 rounded-md border px-2.5 py-0.5 text-xs leading-5 whitespace-nowrap backdrop-blur-[7px]"
             style={{
               background: palette.chipBg,
               borderColor: highlightedLabel === tag ? palette.focus : palette.chipBorder,

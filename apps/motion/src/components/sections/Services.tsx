@@ -21,7 +21,7 @@ export default function Services() {
               key={service.title}
               delay={0.05 * index}
               className={cn(
-                'flex flex-col gap-8 rounded-[1.75rem] p-7',
+                'flex flex-col gap-8 rounded-2xl p-7',
                 service.isFeatured ? 'bg-night text-snow dark:ring-1 dark:ring-snow/10' : 'border border-line bg-card',
               )}
             >

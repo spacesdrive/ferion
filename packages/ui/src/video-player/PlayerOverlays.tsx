@@ -86,7 +86,7 @@ export default function PlayerOverlays({
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
               onClick={onPlay}
-              className="pointer-events-auto rounded-full bg-white/20 p-4 backdrop-blur-sm transition-colors hover:bg-white/30"
+              className="pointer-events-auto rounded-xl bg-white/20 p-4 backdrop-blur-sm transition-colors hover:bg-white/30"
             >
               <Play className="h-12 w-12 fill-white text-white" />
             </motion.button>

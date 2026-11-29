@@ -25,7 +25,7 @@ export default function SearchBar({ value, onChange, resultCount }: SearchBarPro
 
   return (
     <div className="mx-auto mt-12 max-w-2xl">
-      <label className="flex items-center gap-3 rounded-full border border-line bg-card px-5 py-3.5 shadow-[0_6px_24px_rgb(0_0_0/0.05)] transition focus-within:border-ink focus-within:shadow-[0_6px_24px_rgb(0_0_0/0.1)]">
+      <label className="flex items-center gap-3 rounded-xl border border-line bg-card px-5 py-3.5 shadow-[0_6px_24px_rgb(0_0_0/0.05)] transition focus-within:border-ink focus-within:shadow-[0_6px_24px_rgb(0_0_0/0.1)]">
         <Search className="size-5 shrink-0 text-muted" aria-hidden="true" />
         <span className="sr-only">Search the marketplace</span>
         <input
@@ -49,7 +49,7 @@ export default function SearchBar({ value, onChange, resultCount }: SearchBarPro
               inputRef.current?.focus();
             }}
             aria-label="Clear search"
-            className="grid size-7 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-mist hover:text-ink"
+            className="grid size-7 shrink-0 place-items-center rounded-md text-muted transition-colors hover:bg-mist hover:text-ink"
           >
             <X className="size-4" aria-hidden="true" />
           </button>

@@ -23,7 +23,7 @@ export default function MarketplaceBrowser({ limit }: MarketplaceBrowserProps) {
       {shown.length > 0 ? (
         <MarketplaceGrid links={shown} />
       ) : (
-        <p className="mt-8 rounded-[1.75rem] border border-line bg-card px-6 py-12 text-center text-muted">
+        <p className="mt-8 rounded-2xl border border-line bg-card px-6 py-12 text-center text-muted">
           Nothing matches &quot;{deferredQuery.trim()}&quot;. Try a word like sound, fonts or 3D.
         </p>
       )}

@@ -16,6 +16,16 @@
   --color-marker: var(--marker);
   --color-line: var(--line);
   --color-rule: var(--rule);
+
+  /* tight corners everywhere: about half of Tailwind's defaults */
+  --radius-xs: 0.0625rem;
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.625rem;
+  --radius-3xl: 0.75rem;
+  --radius-4xl: 1rem;
 }
 
 /* An `.inverse` surface takes the opposite theme's tokens, so a dark "cover"
@@ -113,13 +123,13 @@
   /* Hard offset shadows never blur. --sh sets the offset so hover can grow it. */
   .ink-card {
     --sh: 5px;
-    @apply rounded-[20px] border-2 border-line bg-card;
+    @apply rounded-lg border-2 border-line bg-card;
     box-shadow: var(--sh) var(--sh) 0 var(--line);
   }
 
   .ink-pill {
     --sh: 3px;
-    @apply inline-flex items-center gap-1.5 rounded-full border-2 border-line bg-card font-semibold whitespace-nowrap text-foreground;
+    @apply inline-flex items-center gap-1.5 rounded-lg border-2 border-line bg-card font-semibold whitespace-nowrap text-foreground;
     box-shadow: var(--sh) var(--sh) 0 var(--line);
   }
 

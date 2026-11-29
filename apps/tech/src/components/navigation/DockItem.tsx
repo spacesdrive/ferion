@@ -36,7 +36,7 @@ export default function DockItem({ label, href, isActive = false, onClick, class
     onFocus: (event: FocusEvent<HTMLElement>) => setIsLabelShown(event.currentTarget.matches(':focus-visible')),
     onBlur: () => setIsLabelShown(false),
     className: cn(
-      'relative grid shrink-0 place-items-center rounded-full border-2 transition-colors',
+      'relative grid shrink-0 place-items-center rounded-lg border-2 transition-colors',
       isActive
         ? 'border-line bg-foreground text-background'
         : 'border-transparent text-foreground hover:border-line hover:bg-background',

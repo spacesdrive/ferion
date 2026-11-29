@@ -10,8 +10,8 @@ export interface CaseCardProps {
 // a blog-style card: cover with a label on it, then the title and summary; the whole card opens the post
 export default function CaseCard({ post }: CaseCardProps) {
   return (
-    <article className="group relative flex h-full flex-col gap-5 rounded-[2rem] border border-line bg-card p-3">
-      <div className="relative overflow-hidden rounded-[1.6rem]">
+    <article className="group relative flex h-full flex-col gap-5 rounded-3xl border border-line bg-card p-3">
+      <div className="relative overflow-hidden rounded-xl">
         <CaseCover
           post={post}
           className="aspect-[16/10] w-full transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
@@ -20,7 +20,7 @@ export default function CaseCard({ post }: CaseCardProps) {
       </div>
       <div className="flex flex-1 flex-col gap-2 px-2 pb-3">
         <h3 className="text-2xl font-medium tracking-[-0.02em] text-balance">
-          <a href={post.url} className="after:absolute after:inset-0 after:rounded-[2rem]">
+          <a href={post.url} className="after:absolute after:inset-0 after:rounded-3xl">
             {post.title}
           </a>
         </h3>

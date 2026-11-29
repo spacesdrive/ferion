@@ -29,7 +29,7 @@ export default function SocialLinks({ className, linkClassName }: SocialLinksPro
             rel="noopener noreferrer"
             aria-label={social.label}
             className={cn(
-              'grid size-10 place-items-center rounded-full transition-colors [&_svg]:fill-current',
+              'grid size-10 place-items-center rounded-lg transition-colors [&_svg]:fill-current',
               linkClassName,
             )}
           >

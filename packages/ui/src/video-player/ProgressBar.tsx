@@ -42,11 +42,11 @@ export default function ProgressBar({ currentTime, duration, buffered, chapters,
       onMouseMove={event => duration > 0 && setHoverTime(timeAt(event))}
       onMouseLeave={() => setHoverTime(null)}
       onKeyDown={handleKeyDown}
-      className="group/progress relative h-1.5 w-full cursor-pointer rounded-full bg-white/20 transition-all hover:h-2 focus-visible:outline-2 focus-visible:outline-white"
+      className="group/progress relative h-1.5 w-full cursor-pointer rounded-sm bg-white/20 transition-all hover:h-2 focus-visible:outline-2 focus-visible:outline-white"
     >
-      <div className="absolute inset-y-0 left-0 rounded-full bg-white/40" style={{ width: `${buffered}%` }} />
+      <div className="absolute inset-y-0 left-0 rounded-sm bg-white/40" style={{ width: `${buffered}%` }} />
       <div
-        className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 transition-all"
+        className="absolute inset-y-0 left-0 rounded-sm bg-gradient-to-r from-blue-500 to-cyan-400 transition-all"
         style={{ width: `${progress}%` }}
       />
       {duration > 0 &&

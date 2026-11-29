@@ -33,7 +33,7 @@ export default function BlogCard({ post }: BlogCardProps) {
             <ul className="flex flex-wrap gap-2" aria-label="Categories">
               {post.categories.map(category => (
                 <li key={category.name}>
-                  <span className="inline-flex rounded-full border-2 border-line px-2.5 py-0.5 font-mono text-[11px] tracking-[0.06em] uppercase">
+                  <span className="inline-flex rounded-md border-2 border-line px-2.5 py-0.5 font-mono text-[11px] tracking-[0.06em] uppercase">
                     {category.name}
                   </span>
                 </li>

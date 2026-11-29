@@ -14,10 +14,10 @@ export default function CaseStudyFeed({ limit }: CaseStudyFeedProps) {
   if (state.status === 'loading') {
     return (
       <div aria-busy="true" aria-label="Loading case studies" className="mt-6 flex flex-col gap-5">
-        <div className="h-80 animate-pulse rounded-[2rem] bg-mist" />
+        <div className="h-80 animate-pulse rounded-3xl bg-mist" />
         <div className="grid gap-5 md:grid-cols-2">
-          <div className="h-72 animate-pulse rounded-[2rem] bg-mist" />
-          <div className="h-72 animate-pulse rounded-[2rem] bg-mist" />
+          <div className="h-72 animate-pulse rounded-3xl bg-mist" />
+          <div className="h-72 animate-pulse rounded-3xl bg-mist" />
         </div>
       </div>
     );
@@ -26,7 +26,7 @@ export default function CaseStudyFeed({ limit }: CaseStudyFeedProps) {
   const posts = state.status === 'ready' ? state.posts : [];
   if (posts.length === 0) {
     return (
-      <p className="mt-6 rounded-[1.75rem] border border-line bg-card px-6 py-12 text-center text-muted">
+      <p className="mt-6 rounded-2xl border border-line bg-card px-6 py-12 text-center text-muted">
         The case studies live on my blog.{' '}
         <a href={CASE_STUDY_TAG_URL} className="font-medium text-ink underline underline-offset-4">
           Read them there

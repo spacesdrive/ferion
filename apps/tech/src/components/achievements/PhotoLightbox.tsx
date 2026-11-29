@@ -53,7 +53,7 @@ export default function PhotoLightbox({ photo, onClose }: PhotoLightboxProps) {
             autoFocus
             onClick={() => dialogRef.current?.close()}
             aria-label="Close photo"
-            className="absolute -top-4 -right-4 grid size-10 place-items-center rounded-full border-2 border-[#121212] bg-[#fffffc] shadow-[3px_3px_0_#121212] transition-transform hover:-translate-x-px hover:-translate-y-px"
+            className="absolute -top-4 -right-4 grid size-10 place-items-center rounded-lg border-2 border-[#121212] bg-[#fffffc] shadow-[3px_3px_0_#121212] transition-transform hover:-translate-x-px hover:-translate-y-px"
           >
             <X className="size-4" aria-hidden="true" />
           </button>

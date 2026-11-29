@@ -52,7 +52,7 @@ export default function FolderIconButton({
 
   return (
     <div
-      className="absolute top-[42px] left-1/2 -ml-[50.5px] h-[101px] w-[101px] rounded-[26px] [backface-visibility:hidden]"
+      className="absolute top-[42px] left-1/2 -ml-[50.5px] h-[101px] w-[101px] rounded-2xl [backface-visibility:hidden]"
       style={{
         zIndex: isHighlighted ? 5 : undefined,
         opacity: isShown || isReduced ? 1 : 0,
@@ -80,7 +80,7 @@ export default function FolderIconButton({
       >
         <FolderTile icon={icon} ring={isActive ? palette.ink : palette.tileRing} shadow={palette.tileShadow} />
         <span
-          className="pointer-events-none absolute bottom-full left-1/2 mb-2.5 rounded-full border px-2.5 py-1 text-xs leading-4 font-medium whitespace-nowrap backdrop-blur-[8px]"
+          className="pointer-events-none absolute bottom-full left-1/2 mb-2.5 rounded-md border px-2.5 py-1 text-xs leading-4 font-medium whitespace-nowrap backdrop-blur-[8px]"
           style={{
             background: palette.pillBg,
             borderColor: palette.pillBorder,

@@ -14,7 +14,9 @@ export default function CategoryIcon({ category, config, className }: CategoryIc
 
   return (
     <div className={cn('rounded-lg p-1.5', categoryConfig.bgColor, className)}>
-      <div className={cn('flex h-5 w-5 items-center justify-center overflow-hidden rounded', categoryConfig.iconColor)}>
+      <div
+        className={cn('flex h-5 w-5 items-center justify-center overflow-hidden rounded-sm', categoryConfig.iconColor)}
+      >
         <CategoryGlyph category={category} config={categoryConfig} />
       </div>
     </div>

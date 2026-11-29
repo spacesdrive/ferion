@@ -59,7 +59,7 @@ export default function ControlButton({
         initial={{ opacity: 0 }}
         animate={{ opacity: isTooltipShown ? 1 : 0 }}
         transition={{ duration: 0.2 }}
-        className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2 rounded bg-black/90 px-2 py-1 text-xs whitespace-nowrap text-white"
+        className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2 rounded-sm bg-black/90 px-2 py-1 text-xs whitespace-nowrap text-white"
       >
         {hint}
       </motion.span>

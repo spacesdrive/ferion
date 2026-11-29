@@ -15,7 +15,7 @@ export default function MenuOption({ isSelected, onSelect, children }: MenuOptio
       aria-checked={isSelected}
       onClick={onSelect}
       className={cn(
-        'flex w-full items-center gap-2 rounded px-2 py-1 text-left text-sm transition-colors',
+        'flex w-full items-center gap-2 rounded-sm px-2 py-1 text-left text-sm transition-colors',
         isSelected ? 'bg-cyan-500 text-white' : 'text-white/70 hover:bg-white/10',
       )}
     >

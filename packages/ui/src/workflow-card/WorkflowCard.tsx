@@ -69,7 +69,7 @@ export default function WorkflowCard({
         {variant === 'user' && (
           <span
             className={cn(
-              'rounded-full px-2 py-0.5 text-xs',
+              'rounded-md px-2 py-0.5 text-xs',
               isActivated
                 ? 'bg-green-500/20 text-green-700 dark:text-green-400'
                 : 'bg-zinc-200 text-zinc-500 dark:bg-zinc-700 dark:text-zinc-500',

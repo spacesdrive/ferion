@@ -51,7 +51,7 @@ export default function VideoDialog({ video, onClose }: VideoDialogProps) {
             type="button"
             onClick={() => dialogRef.current?.close()}
             aria-label="Close video"
-            className="absolute -top-3 -right-3 z-50 grid size-10 place-items-center rounded-full bg-snow text-night shadow-lg transition-transform hover:scale-105"
+            className="absolute -top-3 -right-3 z-50 grid size-10 place-items-center rounded-lg bg-snow text-night shadow-lg transition-transform hover:scale-105"
           >
             <X className="size-4" aria-hidden="true" />
           </button>

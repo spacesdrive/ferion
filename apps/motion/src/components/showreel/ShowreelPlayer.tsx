@@ -23,7 +23,7 @@ export default function ShowreelPlayer({ video }: ShowreelPlayerProps) {
   };
 
   return (
-    <div className="relative overflow-hidden rounded-[2rem] bg-card ring-1 ring-line">
+    <div className="relative overflow-hidden rounded-3xl bg-card ring-1 ring-line">
       <video
         ref={videoRef}
         src={video.src}

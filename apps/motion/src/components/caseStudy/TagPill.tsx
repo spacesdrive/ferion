@@ -8,9 +8,7 @@ export interface TagPillProps {
 // a small pill with a colored dot, like the category tags on a blog card
 export default function TagPill({ label, className }: TagPillProps) {
   return (
-    <span
-      className={cn('inline-flex items-center gap-2 rounded-full bg-mist px-3.5 py-1.5 text-sm text-ink', className)}
-    >
+    <span className={cn('inline-flex items-center gap-2 rounded-md bg-mist px-3.5 py-1.5 text-sm text-ink', className)}>
       <span aria-hidden="true" className="size-2 rounded-full bg-sky" />
       {label}
     </span>

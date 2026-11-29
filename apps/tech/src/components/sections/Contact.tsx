@@ -17,7 +17,7 @@ export interface ContactProps {
 export default function Contact({ index = '05' }: ContactProps) {
   return (
     <Section id="contact">
-      <Reveal className="inverse dot-paper relative overflow-hidden rounded-[24px] bg-background p-[clamp(1.75rem,5vw,4rem)] text-foreground">
+      <Reveal className="inverse dot-paper relative overflow-hidden rounded-2xl bg-background p-[clamp(1.75rem,5vw,4rem)] text-foreground">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto]">
           <div className="flex flex-col gap-5">
             <span className="label">{index} / Contact</span>
@@ -67,7 +67,7 @@ export default function Contact({ index = '05' }: ContactProps) {
                 rel="noopener noreferrer"
                 className="group flex items-center gap-3 rounded-2xl border-2 border-line bg-card p-3.5 transition-colors hover:bg-foreground hover:text-background"
               >
-                <span className="grid size-10 shrink-0 place-items-center rounded-full border-2 border-current">
+                <span className="grid size-10 shrink-0 place-items-center rounded-lg border-2 border-current">
                   <SocialIcon id={social.id} className="size-[18px]" />
                 </span>
                 <span className="flex min-w-0 flex-col">

@@ -10,8 +10,8 @@ export interface CaseFeatureCardProps {
 // the newest case study, wide: cover on the left, the story and a full-width button on the right
 export default function CaseFeatureCard({ post }: CaseFeatureCardProps) {
   return (
-    <article className="grid gap-6 rounded-[2rem] border border-line bg-card p-3 md:grid-cols-2">
-      <CaseCover post={post} className="aspect-[4/3] w-full rounded-[1.6rem]" />
+    <article className="grid gap-6 rounded-3xl border border-line bg-card p-3 md:grid-cols-2">
+      <CaseCover post={post} className="aspect-[4/3] w-full rounded-xl" />
 
       <div className="flex flex-col gap-5 p-3 sm:p-4">
         <TagPill label="Case study" className="self-start" />

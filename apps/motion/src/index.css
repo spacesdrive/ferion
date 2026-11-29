@@ -53,6 +53,16 @@
   --color-pop-rose: #ffa6ef;
   --color-pop-violet: #8b7cf6;
   --color-pop-green: #8ee07a;
+
+  /* tight corners everywhere: about half of Tailwind's defaults */
+  --radius-xs: 0.0625rem;
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.625rem;
+  --radius-3xl: 0.75rem;
+  --radius-4xl: 1rem;
 }
 
 /* paper and ink swap places, so every surface that uses them follows the theme */
@@ -117,7 +127,7 @@
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2.5 rounded-full px-5 py-2.5 text-sm font-semibold transition;
+  @apply inline-flex items-center justify-center gap-2.5 rounded-lg px-5 py-2.5 text-sm font-semibold transition;
 }
 
 /* a lime pill; when it carries a ButtonIcon the right padding shrinks so the icon sits snug */

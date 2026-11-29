@@ -21,8 +21,8 @@ export default function WebsiteDetail({ site }: WebsiteDetailProps) {
           </a>
           <h1 className="text-5xl leading-[1] font-medium tracking-[-0.04em] sm:text-7xl">{site.name}</h1>
           <ul className="flex flex-wrap gap-2">
-            <li className="rounded-full bg-mist px-4 py-2 text-sm">{site.category}</li>
-            <li className="rounded-full bg-mist px-4 py-2 text-sm">{host}</li>
+            <li className="rounded-md bg-mist px-4 py-2 text-sm">{site.category}</li>
+            <li className="rounded-md bg-mist px-4 py-2 text-sm">{host}</li>
           </ul>
         </div>
         <div className="flex flex-col items-start gap-6">
@@ -34,13 +34,13 @@ export default function WebsiteDetail({ site }: WebsiteDetailProps) {
         </div>
       </Reveal>
 
-      <Reveal className="mt-12 overflow-hidden rounded-[2rem] border border-line bg-card p-2.5 sm:p-3">
+      <Reveal className="mt-12 overflow-hidden rounded-3xl border border-line bg-card p-2.5 sm:p-3">
         <img
           src={site.image}
           alt={`Screenshot of the first screen of ${site.name}`}
           width="1440"
           height="900"
-          className="aspect-[16/10] w-full rounded-[1.6rem] object-cover"
+          className="aspect-[16/10] w-full rounded-xl object-cover"
         />
       </Reveal>
     </article>

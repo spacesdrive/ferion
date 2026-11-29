@@ -19,7 +19,7 @@ export default function VideoCard({ video, onOpen }: VideoCardProps) {
         type="button"
         onClick={() => onOpen(video)}
         aria-label={`Play ${video.title}`}
-        className={cn('group relative overflow-hidden rounded-[1.75rem] bg-night', aspectClass[video.aspect])}
+        className={cn('group relative overflow-hidden rounded-2xl bg-night', aspectClass[video.aspect])}
       >
         <img
           src={video.poster}
@@ -28,11 +28,11 @@ export default function VideoCard({ video, onOpen }: VideoCardProps) {
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
         />
         <span className="absolute inset-0 grid place-items-center">
-          <span className="grid size-14 place-items-center rounded-full bg-snow/90 text-night shadow-lg transition-transform group-hover:scale-110">
+          <span className="grid size-14 place-items-center rounded-xl bg-snow/90 text-night shadow-lg transition-transform group-hover:scale-110">
             <Play className="size-5 fill-current" aria-hidden="true" />
           </span>
         </span>
-        <span className="absolute top-3 left-3 rounded-full bg-white/85 px-2.5 py-1 shadow-sm ring-1 ring-night/10 font-mono text-[10px] tracking-[0.12em] text-night uppercase backdrop-blur">
+        <span className="absolute top-3 left-3 rounded-md bg-white/85 px-2.5 py-1 shadow-sm ring-1 ring-night/10 font-mono text-[10px] tracking-[0.12em] text-night uppercase backdrop-blur">
           {video.format}
         </span>
       </button>
