@@ -27,7 +27,7 @@ export default function HackathonItem({ item, onOpenPhoto }: HackathonItemProps)
           height="1000"
           loading="lazy"
           decoding="async"
-          className="mono-img aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
         <span className="absolute top-3 right-3 grid size-8 place-items-center rounded-sm bg-background/90 text-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
           <Maximize2 className="size-3.5" aria-hidden="true" />
@@ -44,7 +44,7 @@ export default function HackathonItem({ item, onOpenPhoto }: HackathonItemProps)
           <span
             className={cn(
               'rounded-sm px-1.5 py-0.5 font-mono text-[11px] font-medium tracking-[0.04em] uppercase',
-              isPlacement ? 'bg-foreground text-background' : 'border border-line text-body',
+              isPlacement ? 'bg-accent text-white dark:text-background' : 'border border-line text-body',
             )}
           >
             {item.result}

@@ -25,10 +25,11 @@ export default function Hero() {
             <motion.a
               variants={RISE}
               href="#experience"
-              className="mb-8 inline-flex items-center gap-2.5 rounded-sm border border-rule bg-card/70 py-1 pr-3 pl-1 text-sm text-muted-foreground backdrop-blur transition-colors hover:text-foreground"
+              className="mb-8 inline-flex items-center gap-2.5 rounded-sm border border-rule bg-card/70 py-1 pr-3 pl-1 text-sm text-muted-foreground backdrop-blur transition-colors hover:border-accent/40 hover:text-foreground"
             >
               <img src={profile.avatar} alt="" width="320" height="320" className="size-6 rounded-full object-cover" />
-              Now: {current.role}, {current.company}
+              <span className="font-medium text-accent">Now</span>
+              {current.role}, {current.company}
             </motion.a>
           )}
 

@@ -21,7 +21,7 @@ export default function WorkedWith() {
                 height="24"
                 loading="lazy"
                 decoding="async"
-                className="mono-img size-6 rounded-sm object-contain"
+                className="size-6 rounded-sm object-contain"
               />
               {item.company}
             </a>

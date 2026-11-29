@@ -35,13 +35,13 @@ export default function ExperienceItem({ item }: ExperienceItemProps) {
             height="40"
             loading="lazy"
             decoding="async"
-            className="mono-img size-10 shrink-0 rounded-sm border border-rule bg-card object-contain p-1"
+            className="size-10 shrink-0 rounded-sm border border-rule bg-card object-contain p-1"
           />
           <div className="min-w-0">
             <h3 className="flex flex-wrap items-center gap-x-2.5 text-lg leading-snug font-semibold tracking-[-0.02em]">
               {item.role}
               {isCurrent && (
-                <span className="rounded-sm bg-marker px-1.5 py-0.5 font-mono text-[11px] font-medium tracking-[0.06em] uppercase">
+                <span className="rounded-sm bg-accent-soft px-1.5 py-0.5 font-mono text-[11px] font-medium text-accent tracking-[0.06em] uppercase">
                   Now
                 </span>
               )}

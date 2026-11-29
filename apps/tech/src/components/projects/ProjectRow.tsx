@@ -20,7 +20,7 @@ export default function ProjectRow({ project }: ProjectRowProps) {
         height="44"
         loading="lazy"
         decoding="async"
-        className="mono-img row-span-2 mt-0.5 size-11 sm:mt-0 rounded-sm border border-rule bg-card object-contain p-1 sm:row-span-1"
+        className="row-span-2 mt-0.5 size-11 sm:mt-0 rounded-sm border border-rule bg-card object-contain p-1 sm:row-span-1"
       />
       <div className="min-w-0">
         <h3 className="flex flex-wrap items-baseline gap-x-2.5 text-lg font-semibold tracking-[-0.02em]">
@@ -38,7 +38,7 @@ export default function ProjectRow({ project }: ProjectRowProps) {
         </p>
       </div>
       {live && (
-        <p className="col-start-2 flex items-center gap-1.5 font-mono text-xs text-muted-foreground transition-colors group-hover:text-foreground sm:col-start-3">
+        <p className="col-start-2 flex items-center gap-1.5 font-mono text-xs text-muted-foreground transition-colors group-hover:text-accent sm:col-start-3">
           {hostOf(live.href)}
           <ArrowRight
             className="size-3.5 transition-transform duration-200 ease-out group-hover:translate-x-1 motion-reduce:transition-none"

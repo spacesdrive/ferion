@@ -15,7 +15,7 @@ export default function BlogCover({ post }: BlogCoverProps) {
           height="619"
           loading="lazy"
           decoding="async"
-          className="mono-img aspect-video w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          className="aspect-video w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
       </div>
     );

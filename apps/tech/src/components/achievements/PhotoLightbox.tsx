@@ -43,7 +43,7 @@ export default function PhotoLightbox({ photo, onClose }: PhotoLightboxProps) {
           <img
             src={photo.src}
             alt={photo.caption}
-            className="mono-img block max-h-[78dvh] w-auto max-w-[min(90vw,1120px)] rounded-sm object-contain"
+            className="block max-h-[78dvh] w-auto max-w-[min(90vw,1120px)] rounded-sm object-contain"
           />
           <figcaption className="text-center text-sm text-white/80">{photo.caption}</figcaption>
           <button

@@ -2,7 +2,7 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Ink on bone, no hues: one sans for everything, a mono for small labels */
+/* Ink on bone with one cobalt accent: one sans for everything, a mono for small labels */
 @theme inline {
   --font-sans: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -15,6 +15,8 @@
   --color-marker: var(--marker);
   --color-line: var(--line);
   --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
 
   /* near-sharp corners everywhere */
   --radius-xs: 0.0625rem;
@@ -36,7 +38,9 @@
   --marker: #e9e2d0;
   --line: #d8d4cb;
   --rule: #e4e1da;
-  --glow: #ffffff;
+  --glow: rgb(47 84 235 / 0.09);
+  --accent: #2f54eb;
+  --accent-soft: rgb(47 84 235 / 0.1);
   --grid: rgb(20 20 19 / 0.045);
   color-scheme: light;
 }
@@ -50,7 +54,9 @@
   --marker: #3a3426;
   --line: #2f2d29;
   --rule: #23211e;
-  --glow: rgb(237 235 229 / 0.09);
+  --glow: rgb(142 162 255 / 0.12);
+  --accent: #8ea2ff;
+  --accent-soft: rgb(142 162 255 / 0.14);
   --grid: rgb(237 235 229 / 0.045);
   color-scheme: dark;
 }
@@ -83,7 +89,7 @@
   }
 
   ::selection {
-    background: var(--marker);
+    background: var(--accent-soft);
     color: var(--foreground);
   }
 
@@ -113,7 +119,7 @@
   }
 
   .link {
-    @apply underline decoration-line decoration-1 underline-offset-4 transition-colors hover:decoration-foreground;
+    @apply underline decoration-line decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent;
   }
 
   /* a soft spotlight from above over a barely there grid, like light falling on a desk */
@@ -149,11 +155,6 @@
     .focus-list:hover > *:not(:hover) {
       opacity: 0.45;
     }
-  }
-
-  /* Monochrome rule: every photo and logo is shown in grayscale */
-  .mono-img {
-    filter: grayscale(1) contrast(1.06);
   }
 
   @media (prefers-reduced-motion: reduce) {
