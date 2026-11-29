@@ -7,7 +7,7 @@ export function toMarkdown(r) {
     `# ${r.name}`,
     '',
     `${r.title}  `,
-    `${r.location} | ${r.email} | ${r.links.map(link => link.url).join(' | ')}`,
+    [r.location, ...r.links.map(link => link.url)].join(' | '),
     '',
     '## Summary',
     '',
@@ -69,7 +69,6 @@ export function toJsonResume(r) {
       basics: {
         name: r.name,
         label: r.title,
-        email: r.email,
         url: r.links[0].url,
         summary: r.summary,
         location: { city: 'Bengaluru', countryCode: 'IN' },
@@ -95,7 +94,3 @@ export function toJsonResume(r) {
   );
 }
 
-// Word opens an HTML document saved as .doc, which keeps headings and lists editable
-export function toWord(r, sheetHtml) {
-  return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${r.name}</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;color:#141413}h1{font-size:22pt;margin:0}h2{font-size:11pt;text-transform:uppercase;letter-spacing:1px;color:#2f54eb;border-bottom:1px solid #d8d4cb;margin:14pt 0 4pt}h3{font-size:10.5pt;margin:6pt 0 0}p,li{margin:0 0 2pt}a{color:#141413}</style></head><body>${sheetHtml}</body></html>`;
-}

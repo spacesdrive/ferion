@@ -1,4 +1,5 @@
-import { toCsv, toJsonResume, toMarkdown, toText, toWord } from './formats.js';
+import toDocx from './docx/build.js';
+import { toCsv, toJsonResume, toMarkdown, toText } from './formats.js';
 import renderResume from './render.js';
 import resume from './resume.js';
 
@@ -30,7 +31,7 @@ async function savePdf() {
 
 const ACTIONS = {
   pdf: savePdf,
-  word: () => save(toWord(resume, sheet.innerHTML), 'doc', 'application/msword'),
+  word: () => save(toDocx(resume), 'docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'),
   markdown: () => save(toMarkdown(resume), 'md', 'text/markdown;charset=utf-8'),
   text: () => save(toText(resume), 'txt', 'text/plain;charset=utf-8'),
   json: () => save(toJsonResume(resume), 'json', 'application/json'),

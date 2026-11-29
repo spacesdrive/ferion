@@ -10,7 +10,8 @@ JSON (the [JSON Resume](https://jsonresume.org) schema) or CSV.
 | --- | --- |
 | `resume.js` | The resume itself. Every format, the page and the PDF are built from this one object |
 | `render.js` | Turns the data into single-column HTML with standard headings, so applicant tracking systems can read it |
-| `formats.js` | Builds the Markdown, text, CSV, JSON Resume and Word downloads |
+| `formats.js` | Builds the Markdown, text, CSV and JSON Resume downloads |
+| `docx/` | Builds the Word download as a real `.docx`: `build.js` lays out the sections, `parts.js` holds the styles and package files, `zip.js` packs them |
 | `app.js` | Renders the sheet and wires up the Download menu |
 | `index.html` | The page, its styles and the print styles that make the PDF one clean A4 page |
 
