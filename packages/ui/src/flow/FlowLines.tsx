@@ -100,8 +100,8 @@ export default function FlowLines({ areaRef, cardsRef, labels }: FlowLinesProps)
         if (link.tag) {
           const tagWidth = link.tag.getComputedTextLength();
           // the tag sits beside the start, on the side the line does not bend towards
-          const goesRight = endX > startX;
-          const tagX = !isWide ? startX + 12 : goesRight === isSide ? startX + 14 : startX - 14 - tagWidth;
+          const isBeforeStart = isWide && (endX > startX) !== isSide;
+          const tagX = isBeforeStart ? startX - 14 - tagWidth : startX + (isWide ? 14 : 12);
           link.tag.setAttribute('x', `${tagX}`);
           link.tag.setAttribute('y', `${isWide && isSide ? startY - 10 : startY + 22}`);
         }
