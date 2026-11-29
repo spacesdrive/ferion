@@ -53,7 +53,7 @@ export default function HackathonItem({ item, onOpenPhoto }: HackathonItemProps)
         <p className="text-[15px] text-body">
           Project: <span className="font-medium text-foreground">{item.project}</span>
         </p>
-        <p className="text-[15px] leading-relaxed text-pretty text-muted-foreground">{item.description}</p>
+        <p className="max-w-[62ch] text-[15px] leading-relaxed text-pretty text-muted-foreground">{item.description}</p>
       </div>
     </Reveal>
   );

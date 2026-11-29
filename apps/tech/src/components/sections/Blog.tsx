@@ -18,7 +18,7 @@ export default function Blog({ posts }: BlogProps) {
         Long reads
       </SectionHeading>
 
-      <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2">
+      <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 2xl:grid-cols-3">
         {posts.map((post, index) => (
           <Reveal key={post.slug} delay={0.05 * (index % 2)} className="h-full">
             <BlogCard post={post} />

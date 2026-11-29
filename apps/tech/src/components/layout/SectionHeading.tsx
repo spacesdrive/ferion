@@ -12,7 +12,7 @@ export interface SectionHeadingProps {
 // stays in view beside its content on wide screens, so the reader always knows which section they are in
 export default function SectionHeading({ id, index, label, intro, children }: SectionHeadingProps) {
   return (
-    <Reveal className="flex flex-col gap-3 lg:sticky lg:top-24 lg:self-start">
+    <Reveal className="flex max-w-[44rem] flex-col gap-3 xl:sticky xl:top-24 xl:self-start">
       <span className="label">
         {index} · {label}
       </span>

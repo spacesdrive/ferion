@@ -35,7 +35,7 @@ export default function Hero() {
           <motion.h1
             variants={RISE}
             id="hero-heading"
-            className="text-[clamp(3rem,9vw,6.5rem)] leading-[0.95] font-semibold tracking-[-0.05em]"
+            className="text-[clamp(3rem,8.5vw,10rem)] leading-[0.95] font-semibold tracking-[-0.05em]"
           >
             {profile.name}
           </motion.h1>

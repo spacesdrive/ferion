@@ -12,7 +12,7 @@ export default function ProjectRow({ project }: ProjectRowProps) {
   const live = project.links.find(link => link.type === 'live');
 
   return (
-    <article className="group relative -mx-4 grid grid-cols-[2.75rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1 rounded-sm px-4 py-5 transition-colors duration-200 hover:bg-card sm:grid-cols-[2.75rem_minmax(0,1fr)_auto]">
+    <article className="group relative -mx-4 grid grid-cols-[2.75rem_minmax(0,1fr)] items-start gap-x-4 gap-y-1 sm:items-center rounded-sm px-4 py-5 transition-colors duration-200 hover:bg-card sm:grid-cols-[2.75rem_minmax(0,1fr)_auto]">
       <img
         src={project.logo}
         alt=""
@@ -20,7 +20,7 @@ export default function ProjectRow({ project }: ProjectRowProps) {
         height="44"
         loading="lazy"
         decoding="async"
-        className="mono-img row-span-2 size-11 rounded-sm border border-rule bg-card object-contain p-1 sm:row-span-1"
+        className="mono-img row-span-2 mt-0.5 size-11 sm:mt-0 rounded-sm border border-rule bg-card object-contain p-1 sm:row-span-1"
       />
       <div className="min-w-0">
         <h3 className="flex flex-wrap items-baseline gap-x-2.5 text-lg font-semibold tracking-[-0.02em]">
@@ -33,7 +33,9 @@ export default function ProjectRow({ project }: ProjectRowProps) {
           )}
           <span className="label">{project.category}</span>
         </h3>
-        <p className="mt-0.5 text-[15px] leading-relaxed text-pretty text-muted-foreground">{project.description}</p>
+        <p className="mt-0.5 max-w-[64ch] text-[15px] leading-relaxed text-pretty text-muted-foreground">
+          {project.description}
+        </p>
       </div>
       {live && (
         <p className="col-start-2 flex items-center gap-1.5 font-mono text-xs text-muted-foreground transition-colors group-hover:text-foreground sm:col-start-3">

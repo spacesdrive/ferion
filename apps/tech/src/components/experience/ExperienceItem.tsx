@@ -59,7 +59,7 @@ export default function ExperienceItem({ item }: ExperienceItemProps) {
 
         <ul className="flex flex-col gap-2.5">
           {item.highlights.map(point => (
-            <li key={point} className="flex gap-2.5 text-[16px] leading-[1.65] text-pretty text-body">
+            <li key={point} className="flex max-w-[72ch] gap-2.5 text-[16px] leading-[1.65] text-pretty text-body">
               <ChevronRight aria-hidden="true" className="mt-[0.32em] size-4 shrink-0 text-muted-foreground" />
               {point}
             </li>
