@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 export interface SiteClipProps {
   // the clip's path without its extension: <base>.mp4 and its still, <base>.webp, sit side by side
