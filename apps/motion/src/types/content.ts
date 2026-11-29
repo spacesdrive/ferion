@@ -30,6 +30,10 @@ export interface Site {
   category: string;
   description: string;
   image: string;
+  // what the site does, one short line each
+  points: string[];
+  // a looping clip of its hero: <clip>.mp4, with its still at <clip>.webp
+  clip: string;
 }
 
 export interface MarketplaceLink {

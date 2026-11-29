@@ -1,7 +1,7 @@
 import Reveal from '@ferion/ui/motion/Reveal.tsx';
 import { useRef } from 'react';
 import LeadHeading from '@/components/layout/LeadHeading';
-import FlowLines from '@/components/projects/FlowLines';
+import FlowLines from '@ferion/ui/flow/FlowLines.tsx';
 import ProjectCard from '@/components/projects/ProjectCard';
 import Container from '@/components/layout/Container';
 import projects from '@/data/projects';

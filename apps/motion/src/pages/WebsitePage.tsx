@@ -2,7 +2,7 @@ import Container from '@/components/layout/Container';
 import PageMissing from '@/components/layout/PageMissing';
 import PageShell from '@/components/layout/PageShell';
 import Section from '@/components/layout/Section';
-import SiteStack from '@/components/websites/SiteStack';
+import SiteFlow from '@/components/websites/SiteFlow';
 import WebsiteDetail from '@/components/websites/WebsiteDetail';
 import { pages, websitePath } from '@/data/navigation';
 import sites, { findSite } from '@/data/sites';
@@ -32,7 +32,7 @@ export default function WebsitePage() {
             <h2 id="more-websites-heading" className="text-3xl font-medium tracking-tight">
               More websites
             </h2>
-            <SiteStack sites={others} />
+            <SiteFlow sites={others} />
           </Container>
         </section>
       )}

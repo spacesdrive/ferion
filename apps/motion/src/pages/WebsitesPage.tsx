@@ -2,7 +2,7 @@ import Accent from '@/components/layout/Accent';
 import PageShell from '@/components/layout/PageShell';
 import Section from '@/components/layout/Section';
 import SectionHeader from '@/components/layout/SectionHeader';
-import SiteStack from '@/components/websites/SiteStack';
+import SiteFlow from '@/components/websites/SiteFlow';
 import sites from '@/data/sites';
 
 export default function WebsitesPage() {
@@ -18,7 +18,7 @@ export default function WebsitesPage() {
         >
           Every website, <Accent>designed and built</Accent> by me
         </SectionHeader>
-        <SiteStack sites={sites} />
+        <SiteFlow sites={sites} />
       </Section>
     </PageShell>
   );

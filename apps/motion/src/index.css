@@ -207,3 +207,36 @@ html.dark {
 ::view-transition-new(root) {
   z-index: 1;
 }
+
+/* the line between website cards, drawn as the page scrolls (packages/ui/src/flow/FlowLines.tsx) */
+@layer components {
+  .flow-line {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  .flow-start {
+    fill: var(--color-card);
+    stroke: var(--color-ink);
+    stroke-width: 1.6;
+  }
+
+  .flow-dot {
+    fill: var(--color-lime);
+    stroke: var(--color-ink);
+    stroke-width: 1.5;
+  }
+
+  .flow-arrow {
+    fill: var(--color-ink);
+    transition: opacity 0.25s;
+  }
+
+  .flow-tag {
+    fill: var(--color-muted);
+    font-size: 11px;
+    font-weight: 500;
+  }
+}
