@@ -1,223 +1,511 @@
 <!doctype html>
 <html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Ujjwal Kumar Rai</title>
-  <meta name="description" content="resume of Ujjwal Kumar Rai, co-founder of Aevrin." />
-  <meta name="robots" content="noindex" />
-  <link rel="icon" href="./favicon.ico" sizes="any" />
-  <link rel="preload" href="./assets/bricolage.woff2" as="font" type="font/woff2" crossorigin />
-  <style>
-    @font-face {
-      font-family: 'Bricolage Grotesque';
-      src: url('./assets/bricolage.woff2') format('woff2-variations');
-      font-weight: 200 800;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: 'Geist Mono';
-      src: url('./assets/geist-mono.woff2') format('woff2-variations');
-      font-weight: 100 900;
-      font-display: swap;
-    }
-
-    /* Ujjwal brand kit v2.0: ink on warm paper, no hues. */
-    :root {
-      color-scheme: light dark;
-      --paper: #f5f4f0;
-      --ink: #121212;
-      --snow: #fffffc;
-      --label: #5e5e5a;
-      --dot: rgb(18 18 18 / 0.16);
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --paper: #121212;
-        --ink: #f5f4f0;
-        --snow: #1e1e1d;
-        --label: #b5b4af;
-        --dot: rgb(245 244 240 / 0.1);
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Ujjwal Kumar Rai · Resume</title>
+    <meta
+      name="description"
+      content="Resume of Ujjwal Kumar Rai, backend engineer working on AI security and growth. Download it as PDF, Word, Markdown, text, JSON or CSV."
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <link rel="preload" href="./assets/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face {
+        font-family: 'Geist';
+        src: url('./assets/geist.woff2') format('woff2-variations');
+        font-weight: 100 900;
+        font-display: swap;
       }
-    }
 
-    * {
-      box-sizing: border-box;
-    }
+      /* the page around the sheet follows the visitor's theme; the sheet itself stays paper white, like a printed page */
+      :root {
+        --page: #ecebe6;
+        --bar: rgb(246 245 241 / 0.85);
+        --bar-text: #141413;
+        --bar-muted: #6b6862;
+        --rule: #dcd9d1;
+        --ink: #141413;
+        --body: #2f2d2a;
+        --muted: #6b6862;
+        --hairline: #e4e1da;
+        --accent: #2f54eb;
+      }
 
-    html,
-    body {
-      height: 100%;
-      margin: 0;
-    }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --page: #0f0e0d;
+          --bar: rgb(15 14 13 / 0.85);
+          --bar-text: #edebe5;
+          --bar-muted: #8f8b83;
+          --rule: #2f2d29;
+        }
+      }
 
-    body {
-      display: flex;
-      flex-direction: column;
-      font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: var(--paper);
-      color: var(--ink);
-      -webkit-font-smoothing: antialiased;
-    }
+      * {
+        box-sizing: border-box;
+      }
 
-    header {
-      display: flex;
-      flex: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.875rem max(1rem, env(safe-area-inset-right)) 0.875rem max(1rem, env(safe-area-inset-left));
-      border-bottom: 2px solid var(--ink);
-      background-image: radial-gradient(var(--dot) 1.3px, transparent 1.7px);
-      background-size: 20px 20px;
-    }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
 
-    .lockup {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      min-width: 0;
-      color: inherit;
-      text-decoration: none;
-    }
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--bar-text);
+        font-family: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
 
-    .lockup img {
-      height: 2.25rem;
-      width: auto;
-    }
+      /* top bar: who this is, the way back, and the downloads */
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        height: 3.75rem;
+        padding: 0 clamp(1rem, 4vw, 2.5rem);
+        border-bottom: 1px solid var(--rule);
+        background: var(--bar);
+        backdrop-filter: blur(12px);
+      }
 
-    .mark-paper {
-      display: none;
-    }
+      .lockup {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        color: inherit;
+        text-decoration: none;
+      }
 
-    @media (prefers-color-scheme: dark) {
-      .mark-ink {
-        display: none;
+      .lockup img {
+        height: 1.75rem;
+        width: auto;
       }
 
       .mark-paper {
-        display: block;
-      }
-    }
-
-    .wordmark {
-      font-size: 1.6rem;
-      font-weight: 800;
-      letter-spacing: -0.05em;
-      line-height: 1;
-    }
-
-    .label {
-      font-family: 'Geist Mono', ui-monospace, monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--label);
-    }
-
-    .actions {
-      display: flex;
-      flex: none;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    /* Ink pill: 2px border with a hard offset shadow. */
-    a.pill {
-      display: inline-flex;
-      align-items: center;
-      height: 2.25rem;
-      padding: 0 1rem;
-      border: 2px solid var(--ink);
-      border-radius: 999px;
-      background: var(--snow);
-      box-shadow: 3px 3px 0 var(--ink);
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--ink);
-      text-decoration: none;
-      white-space: nowrap;
-      transition: translate 150ms ease, box-shadow 150ms ease;
-    }
-
-    a.pill:hover {
-      translate: -2px -2px;
-      box-shadow: 5px 5px 0 var(--ink);
-    }
-
-    a.pill:active {
-      translate: 1px 1px;
-      box-shadow: 1px 1px 0 var(--ink);
-    }
-
-    a.pill.solid {
-      background: var(--ink);
-      color: var(--paper);
-    }
-
-    a:focus-visible {
-      outline: 2px solid var(--ink);
-      outline-offset: 3px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      a.pill {
-        transition: none;
-      }
-
-      a.pill:hover,
-      a.pill:active {
-        translate: none;
-      }
-    }
-
-    @media (max-width: 520px) {
-      .header-label {
         display: none;
       }
-    }
 
-    main {
-      position: relative;
-      flex: 1;
-      min-height: 0;
-    }
+      @media (prefers-color-scheme: dark) {
+        .mark-ink {
+          display: none;
+        }
 
-    iframe {
-      display: block;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-  </style>
-</head>
+        .mark-paper {
+          display: block;
+        }
+      }
 
-<body>
-  <header>
-    <a class="lockup" href="https://tech.ujjwal.fyi/" aria-label="Ujjwal Kumar Rai, portfolio">
-      <img class="mark-ink" src="./assets/mark-ink.webp" alt="" width="640" height="653" />
-      <img class="mark-paper" src="./assets/mark-paper.webp" alt="" width="640" height="653" />
-      <span class="wordmark">ujjwal</span>
-    </a>
-    <div class="actions">
-      <span class="label header-label">Resume</span>
-      <a class="pill" href="./resume.pdf" target="_blank" rel="noopener">Open raw</a>
-      <a class="pill solid" href="./resume.pdf" download="Resume.pdf">Download</a>
-    </div>
-  </header>
+      .wordmark {
+        font-size: 1.05rem;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+      }
 
-  <main>
-    <!-- <object type="application/pdf"> relies on a browser PDF "plugin" that most
-         mobile browsers don't implement, so it silently falls back on phones even
-         though the PDF is fine. An <iframe> triggers the browser's built-in PDF
-         viewer instead (the same one used for a direct link), which mobile Safari
-         and Chrome both support. The header's Download/Open raw buttons remain the
-         fallback for the rare browser that can't render it either way. -->
-    <iframe src="./resume.pdf" title="Ujjwal Kumar Rai's resume"></iframe>
-  </main>
-</body>
+      .crumb {
+        color: var(--bar-muted);
+        font-size: 0.9rem;
+      }
 
+      .bar-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-left: auto;
+      }
+
+      .back {
+        color: var(--bar-muted);
+        font-size: 0.9rem;
+        text-decoration: none;
+        padding: 0.5rem 0.75rem;
+        transition: color 150ms ease-out;
+      }
+
+      .back:hover {
+        color: var(--bar-text);
+      }
+
+      /* the download menu is a <details>, so it opens with the keyboard and works before the script loads */
+      .menu {
+        position: relative;
+      }
+
+      .menu summary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        height: 2.5rem;
+        padding: 0 1rem;
+        border-radius: 3px;
+        background: var(--bar-text);
+        color: var(--page);
+        font-size: 0.9rem;
+        font-weight: 500;
+        list-style: none;
+        cursor: pointer;
+        user-select: none;
+        transition: opacity 150ms ease-out;
+      }
+
+      .menu summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .menu summary:hover {
+        opacity: 0.88;
+      }
+
+      .menu summary svg {
+        width: 1rem;
+        height: 1rem;
+        transition: rotate 200ms ease-out;
+      }
+
+      .menu[open] summary svg {
+        rotate: 180deg;
+      }
+
+      .menu-panel {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 0.5rem);
+        width: 17rem;
+        padding: 0.375rem;
+        border: 1px solid var(--rule);
+        border-radius: 4px;
+        background: var(--bar);
+        backdrop-filter: blur(16px);
+        box-shadow: 0 12px 32px rgb(0 0 0 / 0.12);
+        animation: drop 160ms ease-out;
+      }
+
+      @keyframes drop {
+        from {
+          opacity: 0;
+          translate: 0 -4px;
+        }
+      }
+
+      .menu-panel button {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: baseline;
+        width: 100%;
+        padding: 0.6rem 0.7rem;
+        border: 0;
+        border-radius: 3px;
+        background: transparent;
+        color: var(--bar-text);
+        font: inherit;
+        font-size: 0.9rem;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .menu-panel button:hover,
+      .menu-panel button:focus-visible {
+        background: var(--rule);
+        outline: none;
+      }
+
+      .menu-panel small {
+        color: var(--bar-muted);
+        font-size: 0.75rem;
+      }
+
+      .menu-panel hr {
+        margin: 0.3rem 0.4rem;
+        border: 0;
+        border-top: 1px solid var(--rule);
+      }
+
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .menu-panel {
+          animation: none;
+        }
+
+        .menu summary svg {
+          transition: none;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .crumb,
+        .back {
+          display: none;
+        }
+      }
+
+      /* the sheet: an A4 page on wide screens, a plain readable column on phones */
+      .sheet {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 2.5rem auto 4rem;
+        padding: 13mm 15mm;
+        border-radius: 2px;
+        background: #ffffff;
+        color: var(--ink);
+        box-shadow:
+          0 0 0 1px rgb(0 0 0 / 0.05),
+          0 2px 4px rgb(0 0 0 / 0.04),
+          0 24px 60px rgb(0 0 0 / 0.1);
+        font-size: 9.1pt;
+        line-height: 1.3;
+      }
+
+      @media screen and (max-width: 860px) {
+        .sheet {
+          width: auto;
+          min-height: 0;
+          margin: 1rem;
+          padding: 1.75rem 1.25rem;
+          font-size: 15px;
+          line-height: 1.55;
+        }
+
+        .sheet dl.skills {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .sheet a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .sheet a:hover {
+        color: var(--accent);
+      }
+
+      .sheet header {
+        padding-bottom: 0.5em;
+      }
+
+      .sheet h1 {
+        margin: 0;
+        color: var(--accent);
+        font-size: 2.2em;
+        font-weight: 600;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+      }
+
+      .sheet .title {
+        margin: 0.35em 0 0;
+        font-size: 1.15em;
+        font-weight: 500;
+      }
+
+      .sheet .contact {
+        margin: 0.35em 0 0;
+        color: var(--muted);
+        font-size: 0.95em;
+      }
+
+      .sheet section {
+        margin-top: 0.72em;
+      }
+
+      .sheet h2 {
+        margin: 0 0 0.45em;
+        padding-bottom: 0.25em;
+        border-bottom: 1px solid var(--hairline);
+        color: var(--accent);
+        font-size: 0.82em;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .sheet h3 {
+        margin: 0;
+        font-size: 1.04em;
+        font-weight: 600;
+        letter-spacing: -0.005em;
+      }
+
+      .sheet p {
+        margin: 0;
+      }
+
+      .sheet .row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        column-gap: 1em;
+      }
+
+      .sheet .when {
+        color: var(--muted);
+        font-size: 0.92em;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .sheet .kind {
+        font-weight: 400;
+        color: var(--body);
+      }
+
+      .sheet .entry + .entry {
+        margin-top: 0.55em;
+      }
+
+      .sheet .context {
+        margin-top: 0.1em;
+        color: var(--muted);
+        font-style: italic;
+      }
+
+      .sheet ul {
+        margin: 0.2em 0 0;
+        padding-left: 1.05em;
+        color: var(--body);
+      }
+
+      .sheet li {
+        padding-left: 0.15em;
+      }
+
+      .sheet li + li {
+        margin-top: 0.08em;
+      }
+
+      .sheet li::marker {
+        color: var(--muted);
+      }
+
+      .sheet strong {
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .sheet .skills {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.2em 1.5em;
+        margin: 0;
+        color: var(--body);
+      }
+
+      .sheet .skills div {
+        display: grid;
+        grid-template-columns: 7.5em minmax(0, 1fr);
+      }
+
+      .sheet .skills dt {
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .sheet .skills dd {
+        margin: 0;
+      }
+
+      .sheet section > p {
+        color: var(--body);
+      }
+
+      .sheet .extra {
+        margin-top: 0.25em;
+        color: var(--body);
+      }
+
+      noscript p {
+        max-width: 32rem;
+        margin: 4rem auto;
+        padding: 0 1rem;
+        text-align: center;
+      }
+
+      /* printing gives a clean A4 PDF: no bar, no shadow, paper margins only */
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+        }
+
+        .bar {
+          display: none;
+        }
+
+        .sheet {
+          width: auto;
+          min-height: 0;
+          margin: 0;
+          padding: 9mm 12.5mm 8mm;
+          box-shadow: none;
+          border-radius: 0;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+        .sheet .row,
+        .sheet li {
+          break-inside: avoid;
+        }
+
+        .sheet h2 {
+          break-after: avoid;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="bar" aria-label="Resume">
+      <a class="lockup" href="https://tech.ujjwal.fyi/" aria-label="Ujjwal Kumar Rai, portfolio">
+        <img class="mark-ink" src="./assets/mark-ink.webp" alt="" width="640" height="653" />
+        <img class="mark-paper" src="./assets/mark-paper.webp" alt="" width="640" height="653" />
+        <span class="wordmark">ujjwal</span>
+      </a>
+      <span class="crumb">/ Resume</span>
+
+      <div class="bar-actions">
+        <a class="back" href="https://tech.ujjwal.fyi/">Portfolio</a>
+        <details class="menu" id="download-menu">
+          <summary>
+            Download
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </summary>
+          <div class="menu-panel">
+            <button type="button" data-format="pdf">PDF <small>.pdf</small></button>
+            <button type="button" data-format="word">Word <small>.doc</small></button>
+            <button type="button" data-format="markdown">Markdown <small>.md</small></button>
+            <button type="button" data-format="text">Plain text <small>.txt</small></button>
+            <button type="button" data-format="json">JSON Resume <small>.json</small></button>
+            <button type="button" data-format="csv">Spreadsheet <small>.csv</small></button>
+            <hr />
+            <button type="button" data-format="print">Print <small>Ctrl P</small></button>
+          </div>
+        </details>
+      </div>
+    </nav>
+
+    <main id="resume" class="sheet" aria-label="Resume of Ujjwal Kumar Rai">
+      <noscript><p>This resume needs JavaScript to show. You can also find me at tech.ujjwal.fyi.</p></noscript>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
 </html>

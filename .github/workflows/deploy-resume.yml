@@ -1,4 +1,4 @@
-name: Deploy resume-viewer
+name: Deploy resume
 
 on:
   push:
@@ -16,6 +16,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+
+      # the PDF download is printed from the same HTML page, so the two can never drift apart
+      - name: Print the resume to PDF
+        working-directory: apps/resume
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 &
+          sleep 2
+          google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer             --virtual-time-budget=8000 --print-to-pdf="$PWD/Ujjwal_Kumar_Rai_Resume.pdf" http://127.0.0.1:8080/
+          test -s Ujjwal_Kumar_Rai_Resume.pdf
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3

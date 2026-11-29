@@ -1,37 +1,26 @@
 # resume
 
-A minimal, dependency-free static page that displays `resume.pdf` inline with a download
-button. It is deployed separately from the main portfolio, at `resume.tech.ujjwal.fyi`, and
-is what the portfolio's "View CV" / "Resume" buttons link to.
+The resume at `resume.tech.ujjwal.fyi`, as a plain HTML page with no build step. It shows an A4 sheet on wide
+screens and a readable column on phones, and its Download menu saves the resume as PDF, Word, Markdown, plain text,
+JSON (the [JSON Resume](https://jsonresume.org) schema) or CSV.
 
-There is no build step. `index.html`, `resume.pdf` and `assets/` (self-hosted brand fonts and mark) are
-served as-is. Pushes to `main` that touch this folder redeploy automatically via
-`.github/workflows/deploy-resume.yml`.
+## Files
+
+| File | What it does |
+| --- | --- |
+| `resume.js` | The resume itself. Every format, the page and the PDF are built from this one object |
+| `render.js` | Turns the data into single-column HTML with standard headings, so applicant tracking systems can read it |
+| `formats.js` | Builds the Markdown, text, CSV, JSON Resume and Word downloads |
+| `app.js` | Renders the sheet and wires up the Download menu |
+| `index.html` | The page, its styles and the print styles that make the PDF one clean A4 page |
 
 ## Updating the resume
 
-Replace `resume.pdf` in this folder with the new file (keep the same filename) and redeploy.
+Edit `resume.js` and push. Keep it to one A4 page: preview with `python -m http.server` in this folder and use the
+browser's print preview to check the page count.
 
 ## Deploying
 
-Point any static host at this folder as the site root.
-
-### Vercel
-
-1. New Project → import this repo → set **Root Directory** to `apps/resume`.
-2. Framework preset: **Other** (no build command, no output directory override needed).
-3. Project Settings → Domains → add `resume.tech.ujjwal.fyi`.
-
-### Netlify
-
-1. New site from Git → **Base directory**: `apps/resume`, **Publish directory**: `apps/resume`,
-   no build command.
-2. Site settings → Domain management → add the custom domain.
-
-### Cloudflare Pages
-
-1. Create a project from this repo → **Build output directory**: `apps/resume`, no build command.
-2. Custom domains → add `resume.tech.ujjwal.fyi`.
-
-Whichever host you use, add a `CNAME` record for `resume.tech.ujjwal.fyi` pointing at the
-address the host gives you.
+Pushes to `main` that touch this folder run `.github/workflows/deploy-resume.yml`. It prints the page to
+`Ujjwal_Kumar_Rai_Resume.pdf` with headless Chrome, then deploys the folder to the `resume` Cloudflare Pages project.
+The PDF is not committed (see `.gitignore`); on a local preview the PDF option falls back to the browser's Save as PDF.

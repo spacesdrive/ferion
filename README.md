@@ -32,7 +32,7 @@ ferion is an npm workspaces monorepo of static React sites written in strict Typ
 |---|---|---|
 | `apps/tech` | tech.ujjwal.fyi | Projects, experience, hackathon results and writing, in the ink-on-paper brand kit |
 | `apps/motion` | motion.ujjwal.fyi | Motion design, video edits, web design, a free plugin marketplace and a social case study (see [its README](apps/motion/README.md)) |
-| `apps/resume` | resume.tech.ujjwal.fyi | A plain HTML page that shows the resume PDF (see [its README](apps/resume/README.md)) |
+| `apps/resume` | resume.tech.ujjwal.fyi | The resume as an HTML page with PDF, Word, Markdown, text, JSON and CSV downloads (see [its README](apps/resume/README.md)) |
 
 The feature list below describes `apps/tech`.
 
