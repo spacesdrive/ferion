@@ -1,64 +1,78 @@
-import { findSocial } from '@ferion/profile';
-import Reveal from '@ferion/ui/motion/Reveal.tsx';
-import { FileText } from 'lucide-react';
-import { FaLinkedin } from 'react-icons/fa6';
+import { motion, type Variants } from 'motion/react';
+import { ArrowDown, FileText } from 'lucide-react';
 import Container from '@/components/layout/Container';
 import WorkedWith from '@/components/hero/WorkedWith';
+import experience from '@/data/experience';
 import profile from '@/data/profile';
 
-const linkedin = findSocial('linkedin');
+const current = experience.find(item => item.end === null);
 
-// one centred statement: who, what and the two ways to reach out, then the companies behind it
+// each line arrives a beat after the one above, coming into focus as it rises
+const STAGGER: Variants = { shown: { transition: { staggerChildren: 0.09, delayChildren: 0.1 } } };
+const RISE: Variants = {
+  hidden: { opacity: 0, y: 14, filter: 'blur(6px)' },
+  shown: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
+};
+
+// the name, what I do and where I am now; nothing else competes for the first look
 export default function Hero() {
   return (
-    <section id="hero" aria-labelledby="hero-heading" className="relative overflow-hidden">
-      <div aria-hidden="true" className="hero-dots absolute inset-0 -z-10" />
-      <Container className="flex flex-col items-center pt-20 pb-16 text-center sm:pt-28 sm:pb-20">
-        <Reveal className="flex flex-col items-center">
-          <img
-            src={profile.avatar}
-            alt=""
-            width="320"
-            height="320"
-            fetchPriority="high"
-            className="size-16 rounded-full border border-line object-cover"
-          />
-          <p className="mt-5 text-[15px] font-medium text-muted-foreground">{profile.name}</p>
-          <h1
+    <section id="hero" aria-labelledby="hero-heading" className="relative isolate overflow-hidden">
+      <div aria-hidden="true" className="hero-light absolute inset-0 -z-10" />
+      <Container className="flex min-h-[calc(100svh-4rem)] flex-col justify-center py-24">
+        <motion.div initial="hidden" animate="shown" variants={STAGGER} className="flex flex-col items-start">
+          {current && (
+            <motion.a
+              variants={RISE}
+              href="#experience"
+              className="mb-8 inline-flex items-center gap-2.5 rounded-sm border border-rule bg-card/70 py-1 pr-3 pl-1 text-sm text-muted-foreground backdrop-blur transition-colors hover:text-foreground"
+            >
+              <img src={profile.avatar} alt="" width="320" height="320" className="size-6 rounded-full object-cover" />
+              Now: {current.role}, {current.company}
+            </motion.a>
+          )}
+
+          <motion.h1
+            variants={RISE}
             id="hero-heading"
-            className="mt-3 max-w-[18ch] text-[clamp(2.4rem,6vw,3.75rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance"
+            className="text-[clamp(3rem,9vw,6.5rem)] leading-[0.95] font-semibold tracking-[-0.05em]"
           >
-            {profile.tagline}
-          </h1>
-          <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-pretty text-muted-foreground">
-            I co-founded an <strong className="font-medium text-foreground">AI security</strong> startup, I&apos;m a{' '}
-            <strong className="font-medium text-foreground">product management</strong> intern at Spotlit, and my growth
-            pipelines at Runable helped reach <strong className="font-medium text-foreground">90M+ views</strong>.
-          </p>
+            {profile.name}
+          </motion.h1>
 
-          <ul aria-label="Roles" className="mt-7 flex flex-wrap justify-center gap-2">
-            {profile.roles.map(role => (
-              <li key={role} className="rounded-sm border border-rule bg-card px-2.5 py-1 font-mono text-xs text-body">
-                {role}
-              </li>
-            ))}
-          </ul>
+          <motion.p
+            variants={RISE}
+            className="mt-6 max-w-[30ch] text-[clamp(1.15rem,2.2vw,1.4rem)] leading-snug text-pretty text-muted-foreground"
+          >
+            {profile.tagline}.
+          </motion.p>
 
-          <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <a href={linkedin.href} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-              <FaLinkedin className="size-4" aria-hidden="true" />
-              Message on LinkedIn
+          <motion.div variants={RISE} className="mt-10 flex flex-wrap gap-3">
+            <a href="#contact" className="btn btn-primary">
+              Get in touch
             </a>
             <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
               <FileText className="size-4" aria-hidden="true" />
               Resume
             </a>
-          </div>
-        </Reveal>
+          </motion.div>
+        </motion.div>
 
-        <Reveal delay={0.1} className="mt-20 w-full">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.7 }}
+          className="mt-24 flex flex-wrap items-end justify-between gap-8"
+        >
           <WorkedWith />
-        </Reveal>
+          <a
+            href="#experience"
+            aria-label="Scroll to experience"
+            className="grid size-10 place-items-center rounded-sm border border-rule text-muted-foreground transition-colors hover:text-foreground max-sm:hidden"
+          >
+            <ArrowDown className="size-4" aria-hidden="true" />
+          </a>
+        </motion.div>
       </Container>
     </section>
   );

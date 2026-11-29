@@ -7,7 +7,7 @@ export interface BlogCoverProps {
 export default function BlogCover({ post }: BlogCoverProps) {
   if (post.cover_url) {
     return (
-      <div className="overflow-hidden border-b border-rule bg-background">
+      <div className="overflow-hidden rounded-sm border border-rule bg-card">
         <img
           src={post.cover_url}
           alt=""
@@ -23,7 +23,10 @@ export default function BlogCover({ post }: BlogCoverProps) {
 
   // no cover: the title set large on the dot grid, so the card keeps its shape
   return (
-    <div aria-hidden="true" className="relative flex aspect-video items-end border-b border-rule bg-background p-6">
+    <div
+      aria-hidden="true"
+      className="relative flex aspect-video items-end overflow-hidden rounded-sm border border-rule bg-card p-6"
+    >
       <div className="hero-dots absolute inset-0" />
       <p className="relative line-clamp-3 text-2xl leading-[1.1] font-semibold tracking-[-0.03em] text-balance">
         {post.title}

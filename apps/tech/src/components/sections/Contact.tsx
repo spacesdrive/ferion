@@ -38,17 +38,14 @@ export default function Contact({ index = '05' }: ContactProps) {
           </div>
         </div>
 
-        <ul
-          aria-label="Social profiles"
-          className="grid gap-px overflow-hidden rounded-sm border border-rule bg-rule sm:grid-cols-2"
-        >
+        <ul aria-label="Social profiles" className="focus-list grid border-t border-rule sm:grid-cols-2 sm:gap-x-8">
           {socials.map(social => (
-            <li key={social.id} className="bg-card sm:[&:last-child:nth-child(odd)]:col-span-2">
+            <li key={social.id} className="border-b border-rule">
               <a
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-3.5 px-4 py-3.5 transition-colors hover:bg-background"
+                className="group flex items-center gap-3.5 py-3.5"
               >
                 <SocialIcon
                   id={social.id}

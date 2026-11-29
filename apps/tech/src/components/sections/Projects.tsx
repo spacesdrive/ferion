@@ -1,7 +1,7 @@
 import Reveal from '@ferion/ui/motion/Reveal.tsx';
 import Section from '@/components/layout/Section';
 import SectionHeading from '@/components/layout/SectionHeading';
-import ProjectCard from '@/components/projects/ProjectCard';
+import ProjectRow from '@/components/projects/ProjectRow';
 import projects from '@/data/projects';
 
 export default function Projects() {
@@ -16,10 +16,10 @@ export default function Projects() {
         Things I&apos;ve built
       </SectionHeading>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="focus-list flex flex-col divide-y divide-rule border-y border-rule">
         {projects.map((project, index) => (
-          <Reveal key={project.title} delay={0.05 * (index % 2)} className="h-full">
-            <ProjectCard project={project} />
+          <Reveal key={project.title} delay={0.04 * index}>
+            <ProjectRow project={project} />
           </Reveal>
         ))}
       </div>

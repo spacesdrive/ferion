@@ -13,10 +13,10 @@ export default function BlogCard({ post }: BlogCardProps) {
   const published = post.published_at ? new Date(post.published_at) : null;
 
   return (
-    <article className="panel group relative flex h-full flex-col overflow-hidden transition-colors hover:border-line">
+    <article className="group relative flex h-full flex-col gap-4">
       <BlogCover post={post} />
 
-      <div className="flex flex-1 flex-col gap-2.5 p-5">
+      <div className="flex flex-1 flex-col gap-2.5">
         <p className="label">
           {published && <time dateTime={post.published_at ?? undefined}>{dateFormat.format(published)}</time>}
           {post.reading_minutes && <> · {post.reading_minutes} min read</>}

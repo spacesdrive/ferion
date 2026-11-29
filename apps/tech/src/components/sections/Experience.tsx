@@ -11,7 +11,7 @@ export default function Experience() {
         Where I put in the hours
       </SectionHeading>
 
-      <div className="divide-y divide-rule border-y border-rule">
+      <div className="focus-list divide-y divide-rule border-y border-rule">
         {experience.map((item, index) => (
           <Reveal key={item.company} delay={0.05 * index}>
             <ExperienceItem item={item} />

@@ -15,7 +15,7 @@ export interface FooterProps {
   showWriting: boolean;
 }
 
-// who this is and where else to find me, over a band of dots
+// who this is and where else to find me, then the name set huge and fading into the edge
 export default function Footer({ showWriting }: FooterProps) {
   const sections = showWriting ? LINKS_WITH_WRITING : LINKS_WITH_WRITING.filter(link => link.id !== 'blog');
 
@@ -75,8 +75,6 @@ export default function Footer({ showWriting }: FooterProps) {
         </div>
       </Container>
 
-      <div aria-hidden="true" className="footer-dots h-36" />
-
       <Container className="flex flex-wrap items-center justify-between gap-4 border-t border-rule py-6 text-sm text-muted-foreground">
         <span>
           © {new Date().getFullYear()} {profile.name}
@@ -85,6 +83,13 @@ export default function Footer({ showWriting }: FooterProps) {
           Back to top
         </a>
       </Container>
+
+      <p
+        aria-hidden="true"
+        className="footer-wordmark pointer-events-none -mb-[0.18em] text-center text-[clamp(6rem,24vw,22rem)] leading-[0.85] font-semibold tracking-[-0.07em] select-none"
+      >
+        {profile.wordmark}
+      </p>
     </footer>
   );
 }

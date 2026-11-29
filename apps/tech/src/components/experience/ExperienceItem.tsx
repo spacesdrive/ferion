@@ -11,7 +11,7 @@ export default function ExperienceItem({ item }: ExperienceItemProps) {
   const isCurrent = item.end === null;
 
   return (
-    <article className="grid gap-4 py-8 sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:gap-8">
+    <article className="-mx-4 grid gap-4 rounded-sm px-4 py-8 transition-colors duration-200 hover:bg-card sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:gap-8">
       <dl className="flex flex-col gap-1 font-mono text-xs tracking-[0.04em] text-muted-foreground uppercase sm:pt-1.5">
         <div>
           <dt className="sr-only">Period</dt>
