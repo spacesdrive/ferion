@@ -33,3 +33,6 @@ dist-ssr
 
 # large source footage dropped into an app folder; only the cut clips in public/ are committed
 apps/*/*.mp4
+
+# browser test snapshots and screenshots
+.playwright-mcp

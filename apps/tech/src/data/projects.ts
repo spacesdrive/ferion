@@ -1,14 +1,16 @@
-import twiligentLogo from '@/assets/projects/twiligent.svg';
-
-export type ProjectLinkType = 'source' | 'live';
+import kinetubeShot from '@/assets/projects/kinetube.webp';
+import luxeShot from '@/assets/projects/luxe.webp';
+import twiligentShot from '@/assets/projects/twiligent.webp';
+import vyraShot from '@/assets/projects/vyra.webp';
 
 export interface Project {
   title: string;
   category: string;
-  // one line on what it is, shown under the title
+  // one or two lines on what it is, shown under the title
   description: string;
-  logo: string;
-  links: { type: ProjectLinkType; href: string }[];
+  // a screenshot of the live site; the whole card links there, so the address itself never shows
+  image: string;
+  href: string;
 }
 
 const projects: Project[] = [
@@ -16,29 +18,29 @@ const projects: Project[] = [
     title: 'modelWrecker',
     category: 'AI Security',
     description: 'Red teams chatbots, agents and LLM APIs, and maps every finding to a known risk.',
-    logo: 'https://vyra.aevrin.ai/apple-touch-icon.png',
-    links: [{ type: 'live', href: 'https://vyra.aevrin.ai/' }],
+    image: vyraShot,
+    href: 'https://vyra.aevrin.ai/',
   },
   {
     title: 'Luxe',
-    category: 'AI',
-    description: 'An AI commerce storefront.',
-    logo: 'https://raw.githubusercontent.com/spacesdrive/luxe/main/frontend/public/favicon.jpg',
-    links: [{ type: 'live', href: 'https://luxe.spacesdrive.cc' }],
+    category: 'AI Commerce',
+    description: 'An AI commerce storefront with a shopping assistant that streams its answers and finds products by meaning.',
+    image: luxeShot,
+    href: 'https://luxe.spacesdrive.cc',
   },
   {
     title: 'KineTube',
     category: 'Desktop',
-    description: 'An offline desktop downloader.',
-    logo: 'https://raw.githubusercontent.com/spacesdrive/kinetube/main/frontend/public/favicon.png',
-    links: [{ type: 'live', href: 'https://kinetube.ujjwal.fyi' }],
+    description: 'An offline desktop downloader for YouTube and Instagram, with transcription that runs on your machine.',
+    image: kinetubeShot,
+    href: 'https://kinetube.ujjwal.fyi',
   },
   {
     title: 'Twiligent',
     category: 'Analytics',
     description: 'A self-hosted dashboard for YouTube and Instagram analytics.',
-    logo: twiligentLogo,
-    links: [{ type: 'live', href: 'https://twiligent.ujjwal.fyi' }],
+    image: twiligentShot,
+    href: 'https://twiligent.ujjwal.fyi',
   },
 ];
 

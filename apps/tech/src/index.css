@@ -17,6 +17,8 @@
   --color-rule: var(--rule);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-lime: #d6ff3f;
+  --color-night: #0b0b0a;
 
   /* near-sharp corners everywhere */
   --radius-xs: 0.0625rem;
@@ -41,7 +43,9 @@
   --glow: rgb(47 84 235 / 0.09);
   --accent: #2f54eb;
   --accent-soft: rgb(47 84 235 / 0.1);
-  --grid: rgb(20 20 19 / 0.045);
+  --selection: rgb(47 84 235 / 0.22);
+  --guide: rgb(20 20 19 / 0.28);
+  --drawer: #1c1b19;
   color-scheme: light;
 }
 
@@ -57,7 +61,9 @@
   --glow: rgb(142 162 255 / 0.12);
   --accent: #8ea2ff;
   --accent-soft: rgb(142 162 255 / 0.14);
-  --grid: rgb(237 235 229 / 0.045);
+  --selection: rgb(142 162 255 / 0.38);
+  --guide: rgb(237 235 229 / 0.28);
+  --drawer: #2a2825;
   color-scheme: dark;
 }
 
@@ -68,9 +74,11 @@
     border-color: var(--rule);
   }
 
+  /* clip, not hidden: nothing sideways can widen the page on phones, and sticky headers keep working */
   html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 4rem;
+    overflow-x: clip;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -88,9 +96,15 @@
     overflow: hidden;
   }
 
+  /* the highlight tints the text instead of recolouring it, so selected text stays readable on any surface */
   ::selection {
-    background: var(--accent-soft);
-    color: var(--foreground);
+    background: var(--selection);
+  }
+
+  /* on the dark footer, a lime highlight with dark text */
+  .bg-night ::selection {
+    background: var(--color-lime);
+    color: #0a0a0a;
   }
 
   :focus-visible {
@@ -118,32 +132,301 @@
     @apply border border-line bg-card text-foreground hover:border-muted-foreground;
   }
 
+  /* the primary action: ink with a soft top highlight; on hover lime spreads from where the pointer entered */
+  .fill-button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    height: 3rem;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0 0.6rem 0 1.25rem;
+    border-radius: var(--radius-sm);
+    background: var(--foreground);
+    color: var(--background);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.14),
+      0 1px 2px rgb(0 0 0 / 0.12),
+      0 12px 28px -14px rgb(0 0 0 / 0.45);
+    transition:
+      color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      scale 0.15s ease-out;
+  }
+
+  .fill-button::before {
+    content: '';
+    position: absolute;
+    left: var(--fx, 50%);
+    top: var(--fy, 50%);
+    z-index: -1;
+    width: var(--fd, 0px);
+    height: var(--fd, 0px);
+    border-radius: 50%;
+    background: var(--color-lime);
+    translate: -50% -50%;
+    scale: 0;
+    transition: scale 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+
+  .fill-button:active {
+    scale: 0.98;
+  }
+
+  @media (hover: hover) {
+    .fill-button:hover {
+      color: #0a0a0a;
+    }
+
+    .fill-button:hover::before {
+      scale: 1;
+    }
+  }
+
+  /* the quiet second action: plain text whose underline draws in on hover */
+  .quiet-link {
+    display: inline-flex;
+    height: 3rem;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0 0.25rem;
+    color: var(--foreground);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .quiet-link > span {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .quiet-link:hover > span,
+  .quiet-link:focus-visible > span {
+    background-size: 100% 1px;
+  }
+
+  .quiet-link svg {
+    color: var(--muted-foreground);
+    transition:
+      translate 0.3s ease-out,
+      color 0.3s;
+  }
+
+  .quiet-link:hover svg {
+    translate: 2px 0;
+    color: var(--foreground);
+  }
+
   .link {
     @apply underline decoration-line decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent;
   }
 
-  /* a soft spotlight from above over a barely there grid, like light falling on a desk */
-  .hero-light {
-    background:
-      radial-gradient(ellipse 70% 55% at 30% 0%, var(--glow), transparent 70%),
-      linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 64px 64px,
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 64px 64px;
-    mask-image: radial-gradient(ellipse 90% 80% at 30% 20%, #000 30%, transparent 80%);
+  /* design-tool guides: a baseline and a left edge draw in once the text is on screen (see useGuide) */
+  [data-guide] {
+    position: relative;
   }
 
-  /* a dot grid that fades out from the middle, behind the project logos */
-  .hero-dots {
-    background-image: radial-gradient(var(--line) 1px, transparent 1.5px);
-    background-size: 22px 22px;
-    mask-image: radial-gradient(ellipse 55% 50% at 50% 38%, #000 15%, transparent 75%);
+  [data-guide]::before,
+  [data-guide]::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--guide);
+    opacity: 0;
   }
 
-  /* the footer name fades from ink into the page, like a title card */
-  .footer-wordmark {
-    background: linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 14%, transparent), transparent 85%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  [data-guide]::before {
+    left: -24px;
+    right: -24px;
+    bottom: 0.16em;
+    height: 1px;
+    transform-origin: 0 50%;
+  }
+
+  [data-guide]::after {
+    left: -1px;
+    top: -16px;
+    bottom: -16px;
+    width: 1px;
+    transform-origin: 50% 0;
+  }
+
+  [data-guide='in']::before {
+    animation: guide-x 0.7s 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  [data-guide='in']::after {
+    animation: guide-y 0.7s 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* a teammate's cursor with a name tag, as in a shared design file */
+  .collab-cursor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 5;
+    pointer-events: none;
+    will-change: transform;
+    letter-spacing: 0;
+  }
+
+  .collab-cursor svg {
+    display: block;
+    width: 20px;
+    height: 24px;
+    filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.25));
+  }
+
+  .collab-cursor b {
+    position: absolute;
+    left: 16px;
+    top: 18px;
+    padding: 4px 9px;
+    border-radius: 7px 7px 7px 2px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .collab-cursor[data-tone='lime'] b {
+    background: var(--color-lime);
+    color: #0a0a0a;
+  }
+
+  .collab-cursor[data-tone='ink'] b {
+    background: #0a0a0a;
+    color: #ffffff;
+  }
+
+  /* the role line: the word gets selected with a lime sweep, then retyped behind a caret */
+  .role-text {
+    background: linear-gradient(var(--color-lime), var(--color-lime)) 0 0 / 0% 100% no-repeat;
+    transition: background-size 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .role-text[data-selected='true'] {
+    background-size: 100% 100%;
+    color: #0a0a0a;
+  }
+
+  .role-caret {
+    display: inline-block;
+    width: max(2px, 0.04em);
+    height: 0.82em;
+    margin-left: 0.04em;
+    vertical-align: -0.04em;
+    background: currentColor;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .role-caret[data-on='true'] {
+    opacity: 1;
+  }
+
+  /* comments a teammate leaves on the portrait; they pop in from the corner nearest the cursor */
+  .collab-comment {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 6;
+    max-width: 210px;
+    padding: 9px 12px;
+    border: 1px solid rgb(10 10 10 / 0.1);
+    border-radius: 14px 14px 14px 4px;
+    background: #ffffff;
+    color: #0a0a0a;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.35;
+    box-shadow: 0 16px 34px -18px rgb(0 0 0 / 0.4);
+    transform-origin: 0 100%;
+    scale: 0.3;
+    opacity: 0;
+    transition:
+      scale 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+      opacity 0.3s;
+    pointer-events: none;
+  }
+
+  .collab-comment[data-on='true'] {
+    scale: 1;
+    opacity: 1;
+  }
+
+  .collab-comment b {
+    display: block;
+    margin-bottom: 2px;
+    color: #8a8a8a;
+    font-weight: 500;
+  }
+
+  /* resize handles on the portrait: they grow under the pointer and while dragging */
+  .frame-handle {
+    position: absolute;
+    z-index: 2;
+    width: 12px;
+    height: 12px;
+    border: 1.5px solid var(--foreground);
+    background: var(--background);
+    touch-action: none;
+    transition:
+      scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+      background-color 0.2s;
+  }
+
+  /* a bigger invisible target, so the small square is easy to grab */
+  .frame-handle::after {
+    content: '';
+    position: absolute;
+    inset: -14px;
+  }
+
+  .frame-handle:hover,
+  [data-dragging='true'] .frame-handle {
+    scale: 1.35;
+  }
+
+  .frame-handle:hover {
+    background: var(--color-lime);
+  }
+
+  /* the line between project cards, drawn as the page scrolls */
+  .flow-line {
+    fill: none;
+    stroke: var(--foreground);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  .flow-start {
+    fill: var(--card);
+    stroke: var(--foreground);
+    stroke-width: 1.6;
+  }
+
+  .flow-dot {
+    fill: var(--color-lime);
+    stroke: var(--foreground);
+    stroke-width: 1.5;
+  }
+
+  .flow-arrow {
+    fill: var(--foreground);
+    transition: opacity 0.25s;
+  }
+
+  .flow-tag {
+    fill: var(--muted-foreground);
+    font-size: 11px;
+    font-weight: 500;
   }
 
   /* on a list, the row under the pointer stays bright while its neighbours step back */
@@ -158,9 +441,44 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .btn {
+    .btn,
+    .fill-button {
       transition: none;
       scale: none;
     }
+
+    .fill-button::before {
+      transition: none;
+    }
+
+    [data-guide='in']::before,
+    [data-guide='in']::after {
+      animation: none;
+      opacity: 1;
+    }
+  }
+}
+
+@keyframes guide-x {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes guide-y {
+  from {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleY(1);
   }
 }

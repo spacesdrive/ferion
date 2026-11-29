@@ -1,7 +1,7 @@
 import Reveal from '@ferion/ui/motion/Reveal.tsx';
-import BlogCard from '@/components/blog/BlogCard';
-import Section from '@/components/layout/Section';
-import SectionHeading from '@/components/layout/SectionHeading';
+import PostDrawer from '@/components/blog/PostDrawer';
+import Container from '@/components/layout/Container';
+import LeadHeading from '@/components/layout/LeadHeading';
 import type { BlogPost } from '@/types/blog';
 
 export interface BlogProps {
@@ -13,18 +13,20 @@ export default function Blog({ posts }: BlogProps) {
   if (posts.length === 0) return null;
 
   return (
-    <Section id="blog">
-      <SectionHeading id="blog" index="04" label="Writing">
-        Long reads
-      </SectionHeading>
-
-      <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 2xl:grid-cols-3">
-        {posts.map((post, index) => (
-          <Reveal key={post.slug} delay={0.05 * (index % 2)} className="h-full">
-            <BlogCard post={post} />
-          </Reveal>
-        ))}
-      </div>
-    </Section>
+    <section id="blog" aria-labelledby="blog-heading" className="border-t border-rule">
+      <Container className="grid gap-14 py-20 sm:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,46rem)] lg:items-center">
+        <LeadHeading
+          id="blog"
+          index="04"
+          label="Writing"
+          intro="Pick a folder to pull a post out of the drawer, or use the arrow keys."
+        >
+          Long reads
+        </LeadHeading>
+        <Reveal>
+          <PostDrawer posts={posts} />
+        </Reveal>
+      </Container>
+    </section>
   );
 }

@@ -1,8 +1,8 @@
 import { MotionConfig } from 'motion/react';
+import DmLauncher from '@/components/dm/DmLauncher';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
 import Blog from '@/components/sections/Blog';
-import Contact from '@/components/sections/Contact';
 import Experience from '@/components/sections/Experience';
 import Hackathons from '@/components/sections/Hackathons';
 import Hero from '@/components/sections/Hero';
@@ -26,9 +26,9 @@ export default function App() {
         <Projects />
         <Hackathons />
         <Blog posts={posts} />
-        <Contact index={hasPosts ? '05' : '04'} />
       </main>
       <Footer showWriting={hasPosts} />
+      <DmLauncher />
     </MotionConfig>
   );
 }

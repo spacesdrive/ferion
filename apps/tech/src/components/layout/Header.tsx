@@ -1,6 +1,5 @@
 import { Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import Mark from '@/components/brand/Mark';
 import {
   IDS_WITH_WRITING,
   IDS_WITHOUT_WRITING,
@@ -9,7 +8,6 @@ import {
 } from '@/components/navigation/navLinks';
 import NavList from '@/components/navigation/NavList';
 import ThemeToggle from '@/components/navigation/ThemeToggle';
-import profile from '@/data/profile';
 import useActiveSection from '@/hooks/useActiveSection';
 import Container from './Container';
 
@@ -36,11 +34,6 @@ export default function Header({ showWriting }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-rule bg-background/85 backdrop-blur-md">
       <Container className="flex h-16 items-center gap-6">
-        <a href="#hero" aria-label={`${profile.name}, home`} className="flex items-center gap-2.5">
-          <Mark className="h-7 w-auto" />
-          <span className="text-lg font-semibold tracking-[-0.03em]">{profile.wordmark}</span>
-        </a>
-
         <nav aria-label="Primary" className="ml-auto max-md:hidden">
           <NavList links={links} active={active} />
         </nav>
