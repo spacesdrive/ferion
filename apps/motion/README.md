@@ -15,7 +15,7 @@ they share (icons and the theme script).
 
 | URL | HTML | Component | Shows |
 |---|---|---|---|
-| `/` | `index.html` | `src/pages/HomePage.tsx` | four 16:9 films (the two newest, then the pinned ones), 6 websites, 3 marketplace links, 3 case studies |
+| `/` | `index.html` | `src/pages/HomePage.tsx` | four 16:9 films (the newest, then the pinned ones), 6 websites, 3 marketplace links, 3 case studies |
 | `/work/` | `work/index.html` | `src/pages/WorkPage.tsx` | every video |
 | `/websites/` | `websites/index.html` | `src/pages/WebsitesPage.tsx` | every website |
 | `/websites/<slug>/` | `website/index.html` | `src/pages/WebsitePage.tsx` | one website: its story, the full first screen and a link to the live site |
@@ -30,7 +30,7 @@ screen of a 1440x900 window, captured at 2x (2880x1800) so text stays sharp.
 
 Keep the data files newest first. The home page takes the first few items and links to the full page; the limits are
 the `HOME_LIMIT` and `HOME_PREVIEW` constants in `src/components/sections/`. A video with `isPinned: true` always
-shows on the home page, right after the two newest.
+shows on the home page, right after the newest.
 
 ## Home page sections
 

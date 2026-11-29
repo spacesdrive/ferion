@@ -6,8 +6,8 @@ import WorkBrowser from '@/components/work/WorkBrowser';
 import { pages } from '@/data/navigation';
 import videos from '@/data/videos';
 
-// one row of 16:9 films: the two newest, then the pinned launches; the rest live on the work page
-const HOME_PREVIEW = { aspect: '16:9', latestCount: 2, total: 4 } as const;
+// one row of 16:9 films: the newest, then the pinned launches; the rest live on the work page
+const HOME_PREVIEW = { aspect: '16:9', latestCount: 1, total: 4 } as const;
 
 export default function Work() {
   return (
