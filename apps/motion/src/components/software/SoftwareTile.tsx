@@ -11,13 +11,13 @@ export default function SoftwareTile({ software, className }: SoftwareTileProps)
   const { icon } = software;
 
   if (icon.kind === 'app') {
-    return <img src={icon.src} alt="" className={cn('size-6 rounded-[12%] object-cover', className)} />;
+    return <img src={icon.src} alt="" className={cn('size-6 rounded-[6%] object-cover', className)} />;
   }
 
   return (
     <span
       aria-hidden="true"
-      className={cn('grid size-6 place-items-center overflow-hidden rounded-[12%]', className)}
+      className={cn('grid size-6 place-items-center overflow-hidden rounded-[6%]', className)}
       style={{ background: icon.background }}
     >
       <img src={icon.src} alt="" className="size-[60%]" />

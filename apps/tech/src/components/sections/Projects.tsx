@@ -13,12 +13,12 @@ export default function Projects() {
         label="Projects"
         intro="AI red teaming, AI commerce, an offline desktop downloader and a self-hosted analytics dashboard."
       >
-        Things I&apos;ve <span className="marker">built</span>.
+        Things I&apos;ve built
       </SectionHeading>
 
-      <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2">
         {projects.map((project, index) => (
-          <Reveal key={project.title} delay={0.05 * (index % 4)} className="h-full">
+          <Reveal key={project.title} delay={0.05 * (index % 2)} className="h-full">
             <ProjectCard project={project} />
           </Reveal>
         ))}

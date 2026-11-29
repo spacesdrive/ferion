@@ -2,11 +2,10 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Ujjwal brand kit v2.0: ink on warm paper, no hues. */
+/* Ink on bone, no hues: one sans for everything, a mono for small labels */
 @theme inline {
-  --font-sans: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-note: 'Gochi Hand', 'Comic Sans MS', cursive;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -17,21 +16,18 @@
   --color-line: var(--line);
   --color-rule: var(--rule);
 
-  /* tight corners everywhere: about a third of Tailwind's defaults */
+  /* near-sharp corners everywhere */
   --radius-xs: 0.0625rem;
   --radius-sm: 0.125rem;
-  --radius-md: 0.1875rem;
-  --radius-lg: 0.25rem;
-  --radius-xl: 0.3125rem;
-  --radius-2xl: 0.375rem;
-  --radius-3xl: 0.5rem;
-  --radius-4xl: 0.625rem;
+  --radius-md: 0.125rem;
+  --radius-lg: 0.1875rem;
+  --radius-xl: 0.25rem;
+  --radius-2xl: 0.25rem;
+  --radius-3xl: 0.3125rem;
+  --radius-4xl: 0.375rem;
 }
 
-/* An `.inverse` surface takes the opposite theme's tokens, so a dark "cover"
-   block on paper becomes a paper block on ink when the page is dark. */
-:root,
-.dark .inverse {
+:root {
   --background: #f6f5f1;
   --foreground: #141413;
   --card: #fbfaf7;
@@ -40,21 +36,18 @@
   --marker: #e9e2d0;
   --line: #d8d4cb;
   --rule: #e4e1da;
-  --dot: rgb(20 20 19 / 0.07);
   color-scheme: light;
 }
 
-.dark,
-.inverse {
+.dark {
   --background: #0f0e0d;
   --foreground: #edebe5;
-  --card: #181715;
+  --card: #161513;
   --body: #cfccc4;
   --muted-foreground: #8f8b83;
   --marker: #3a3426;
   --line: #2f2d29;
-  --rule: #252320;
-  --dot: rgb(237 235 229 / 0.05);
+  --rule: #23211e;
   color-scheme: dark;
 }
 
@@ -67,6 +60,7 @@
 
   html {
     -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 4rem;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -76,9 +70,7 @@
   }
 
   body {
-    @apply bg-background font-sans text-foreground antialiased;
-    background-image: radial-gradient(var(--dot) 1.3px, transparent 1.7px);
-    background-size: 28px 28px;
+    @apply bg-background font-sans text-[17px] leading-[1.6] text-foreground antialiased;
     overflow-x: clip;
   }
 
@@ -94,76 +86,63 @@
   :focus-visible {
     outline: 2px solid var(--foreground);
     outline-offset: 3px;
+    border-radius: var(--radius-sm);
   }
 }
 
 @layer components {
-  .dot-paper {
-    background-image: radial-gradient(var(--dot) 1.3px, transparent 1.7px);
-    background-size: 20px 20px;
-  }
-
-  /* Marker band: sits behind one word per headline, 58% to 92% of the line. */
-  .marker {
-    background-image: linear-gradient(transparent 58%, var(--marker) 58%, var(--marker) 92%, transparent 92%);
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-  }
-
+  /* small uppercase mono labels: section names, dates, categories */
   .label {
-    @apply font-mono text-xs tracking-[0.1em] text-muted-foreground uppercase;
+    @apply font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase;
   }
 
-  .note {
-    @apply inline-block font-note leading-none text-muted-foreground;
-    transform: rotate(-3deg);
-    transform-origin: left center;
+  .btn {
+    @apply inline-flex h-10 items-center justify-center gap-2 rounded-sm px-4 text-[15px] font-medium whitespace-nowrap transition-[background-color,border-color,color,scale] duration-150 ease-out active:scale-[0.98];
   }
 
-  /* Hard offset shadows never blur. --sh sets the offset so hover can grow it. */
-  .ink-card {
-    --sh: 5px;
-    @apply rounded-lg border-2 border-line bg-card;
-    box-shadow: var(--sh) var(--sh) 0 var(--line);
+  .btn-primary {
+    @apply bg-foreground text-background hover:bg-body;
   }
 
-  .ink-pill {
-    --sh: 3px;
-    @apply inline-flex items-center gap-1.5 rounded-lg border-2 border-line bg-card font-semibold whitespace-nowrap text-foreground;
-    box-shadow: var(--sh) var(--sh) 0 var(--line);
+  .btn-secondary {
+    @apply border border-line bg-card text-foreground hover:border-muted-foreground;
   }
 
-  .ink-pill-solid {
-    @apply bg-foreground text-background;
+  /* a quiet bordered surface; hover only sharpens the border */
+  .panel {
+    @apply rounded-sm border border-rule bg-card;
   }
 
-  .press {
-    transition:
-      translate 150ms ease,
-      box-shadow 150ms ease;
+  .link {
+    @apply underline decoration-line decoration-1 underline-offset-4 transition-colors hover:decoration-foreground;
   }
 
-  .press:hover {
-    translate: -2px -2px;
-    box-shadow: calc(var(--sh) + 2px) calc(var(--sh) + 2px) 0 var(--line);
+  /* a dot grid that fades out from the middle, behind the hero */
+  .hero-dots {
+    background-image: radial-gradient(var(--line) 1px, transparent 1.5px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse 55% 50% at 50% 38%, #000 15%, transparent 75%);
   }
 
-  .press:active {
-    translate: 2px 2px;
-    box-shadow: calc(var(--sh) - 2px) calc(var(--sh) - 2px) 0 var(--line);
+  /* the same dots rising out of the bottom of the footer */
+  .footer-dots {
+    background-image: radial-gradient(
+      color-mix(in oklab, var(--muted-foreground) 55%, transparent) 1.3px,
+      transparent 1.8px
+    );
+    background-size: 13px 13px;
+    mask-image: radial-gradient(ellipse 60% 100% at 50% 100%, #000 5%, transparent 72%);
+  }
+
+  /* Monochrome rule: every photo and logo is shown in grayscale */
+  .mono-img {
+    filter: grayscale(1) contrast(1.06);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .press,
-    .press:hover,
-    .press:active {
+    .btn {
       transition: none;
-      translate: none;
+      scale: none;
     }
-  }
-
-  /* Monochrome rule: every photo and logo is shown in grayscale. */
-  .mono-img {
-    filter: grayscale(1) contrast(1.08);
   }
 }

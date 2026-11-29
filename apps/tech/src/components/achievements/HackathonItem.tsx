@@ -1,54 +1,59 @@
 import cn from '@ferion/ui/lib/cn.ts';
-import { Maximize2 } from 'lucide-react';
 import Reveal from '@ferion/ui/motion/Reveal.tsx';
-import Polaroid from '@/components/brand/Polaroid';
+import { Maximize2 } from 'lucide-react';
 import type { Hackathon } from '@/data/hackathons';
 
 export interface HackathonItemProps {
   item: Hackathon;
-  tilt: number;
   onOpenPhoto: (item: Hackathon) => void;
 }
 
-export default function HackathonItem({ item, tilt, onOpenPhoto }: HackathonItemProps) {
+// the event photo opens full size; under it the placement, the project and what we built
+export default function HackathonItem({ item, onOpenPhoto }: HackathonItemProps) {
   const isPlacement = item.placement !== null;
 
   return (
-    <Reveal as="li" className="flex flex-col gap-7">
+    <Reveal as="li" className="flex flex-col gap-4">
       <button
         type="button"
         onClick={() => onOpenPhoto(item)}
         aria-label={`View photo from ${item.event} ${item.year}`}
-        className="group relative mx-2 block rounded-sm text-left sm:mx-3"
+        className="group relative block overflow-hidden rounded-sm border border-rule bg-card"
       >
-        <Polaroid
+        <img
           src={item.photo}
           alt=""
-          caption={`${item.event} · ${item.year}`}
-          tilt={tilt}
           width="1600"
           height="1000"
-          imageClassName="aspect-[16/10]"
-          className="transition-[rotate] duration-300 group-hover:!rotate-0 motion-reduce:transition-none"
+          loading="lazy"
+          decoding="async"
+          className="mono-img aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
-        <span className="absolute top-5 right-5 grid size-9 place-items-center rounded-lg border-2 border-[#141413] bg-[#fbfaf7] text-[#141413] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-          <Maximize2 className="size-4" aria-hidden="true" />
+        <span className="absolute top-3 right-3 grid size-8 place-items-center rounded-sm bg-background/90 text-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+          <Maximize2 className="size-3.5" aria-hidden="true" />
         </span>
       </button>
 
-      <div className="flex flex-col gap-3">
-        <p className="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase">
+      <div className="flex flex-col gap-2">
+        <p className="label">
           <time dateTime={item.year}>{item.year}</time>
           {item.location && <> · {item.location}</>}
         </p>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <h3 className="text-2xl leading-tight font-extrabold tracking-[-0.03em]">{item.event}</h3>
-          <span className={cn('ink-pill px-3 py-1 text-[13px]', isPlacement && 'ink-pill-solid')}>{item.result}</span>
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+          <h3 className="text-lg font-semibold tracking-[-0.02em]">{item.event}</h3>
+          <span
+            className={cn(
+              'rounded-sm px-1.5 py-0.5 font-mono text-[11px] font-medium tracking-[0.04em] uppercase',
+              isPlacement ? 'bg-foreground text-background' : 'border border-line text-body',
+            )}
+          >
+            {item.result}
+          </span>
         </div>
-        <p className="text-base text-body">
-          Project: <span className="font-bold text-foreground">{item.project}</span>
+        <p className="text-[15px] text-body">
+          Project: <span className="font-medium text-foreground">{item.project}</span>
         </p>
-        <p className="text-[16px] leading-[1.65] text-pretty text-body">{item.description}</p>
+        <p className="text-[15px] leading-relaxed text-pretty text-muted-foreground">{item.description}</p>
       </div>
     </Reveal>
   );

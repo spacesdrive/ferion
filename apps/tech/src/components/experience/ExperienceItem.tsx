@@ -1,4 +1,4 @@
-import { ChevronRight, Radio } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import type { Experience } from '@/data/experience';
 import { formatDuration, formatMonth } from '@/lib/formatDate';
 
@@ -6,69 +6,66 @@ export interface ExperienceItemProps {
   item: Experience;
 }
 
+// one role per row: the dates in a narrow column, then the role, the company and what I did
 export default function ExperienceItem({ item }: ExperienceItemProps) {
   const isCurrent = item.end === null;
 
   return (
-    <article className="ink-card grid gap-6 p-6 sm:p-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-10">
-      <div className="flex flex-col gap-4">
-        <div className="flex items-center justify-between gap-3">
-          <div className="grid size-14 place-items-center overflow-hidden rounded-2xl border-2 border-line bg-[#fbfaf7] p-2">
-            <img
-              src={item.logo}
-              alt=""
-              width="40"
-              height="40"
-              loading="lazy"
-              decoding="async"
-              className="mono-img size-full rounded-md object-contain"
-            />
-          </div>
-          {isCurrent && (
-            <span className="ink-pill px-2.5 py-1 font-mono text-[11px] font-medium tracking-[0.08em] uppercase">
-              <Radio aria-hidden="true" className="size-3.5 shrink-0" />
-              Now
-            </span>
-          )}
-        </div>
-
+    <article className="grid gap-4 py-8 sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:gap-8">
+      <dl className="flex flex-col gap-1 font-mono text-xs tracking-[0.04em] text-muted-foreground uppercase sm:pt-1.5">
         <div>
-          <h3 className="text-2xl leading-tight font-extrabold tracking-[-0.03em]">
+          <dt className="sr-only">Period</dt>
+          <dd>
+            <time dateTime={item.start}>{formatMonth(item.start)}</time> to{' '}
+            {item.end ? <time dateTime={item.end}>{formatMonth(item.end)}</time> : 'Present'}
+          </dd>
+        </div>
+        <div>
+          <dt className="sr-only">Duration</dt>
+          <dd>{formatDuration(item.start, item.end)}</dd>
+        </div>
+      </dl>
+
+      <div className="flex flex-col gap-4">
+        <div className="flex items-center gap-3.5">
+          <img
+            src={item.logo}
+            alt=""
+            width="40"
+            height="40"
+            loading="lazy"
+            decoding="async"
+            className="mono-img size-10 shrink-0 rounded-sm border border-rule bg-card object-contain p-1"
+          />
+          <div className="min-w-0">
+            <h3 className="flex flex-wrap items-center gap-x-2.5 text-lg leading-snug font-semibold tracking-[-0.02em]">
+              {item.role}
+              {isCurrent && (
+                <span className="rounded-sm bg-marker px-1.5 py-0.5 font-mono text-[11px] font-medium tracking-[0.06em] uppercase">
+                  Now
+                </span>
+              )}
+            </h3>
             <a
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="decoration-2 underline-offset-4 hover:underline"
+              className="link text-[15px] text-muted-foreground"
             >
               {item.company}
             </a>
-          </h3>
-          <p className="mt-1 text-base text-body">{item.role}</p>
+          </div>
         </div>
 
-        <dl className="flex flex-col gap-1 font-mono text-xs tracking-[0.06em] uppercase">
-          <div>
-            <dt className="sr-only">Period</dt>
-            <dd>
-              <time dateTime={item.start}>{formatMonth(item.start)}</time> to{' '}
-              {item.end ? <time dateTime={item.end}>{formatMonth(item.end)}</time> : 'Present'}
-            </dd>
-          </div>
-          <div>
-            <dt className="sr-only">Duration</dt>
-            <dd className="text-muted-foreground">{formatDuration(item.start, item.end)}</dd>
-          </div>
-        </dl>
+        <ul className="flex flex-col gap-2.5">
+          {item.highlights.map(point => (
+            <li key={point} className="flex gap-2.5 text-[16px] leading-[1.65] text-pretty text-body">
+              <ChevronRight aria-hidden="true" className="mt-[0.32em] size-4 shrink-0 text-muted-foreground" />
+              {point}
+            </li>
+          ))}
+        </ul>
       </div>
-
-      <ul className="flex flex-col gap-3 border-t border-rule pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
-        {item.highlights.map(point => (
-          <li key={point} className="flex gap-2.5 text-[16px] leading-[1.65] text-pretty text-body">
-            <ChevronRight aria-hidden="true" className="mt-[0.3em] size-4 shrink-0 text-foreground" />
-            {point}
-          </li>
-        ))}
-      </ul>
     </article>
   );
 }

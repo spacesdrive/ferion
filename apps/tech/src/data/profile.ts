@@ -4,7 +4,9 @@ import avatar from '../assets/brand/avatar.webp';
 
 const profile = {
   ...person,
-  // the hero diagram's circles, in the order top, left, right, bottom
+  // the hero headline and the footer line
+  tagline: 'Backend engineer building AI security and growth systems',
+  // shown as small chips under the hero text
   roles: ['Backend Developer', 'Growth Expert', 'Otaku', 'Polyhistor'],
   avatar,
 };

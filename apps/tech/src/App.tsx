@@ -1,7 +1,6 @@
 import { MotionConfig } from 'motion/react';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
-import SiteDock from '@/components/navigation/SiteDock';
 import Blog from '@/components/sections/Blog';
 import Contact from '@/components/sections/Contact';
 import Experience from '@/components/sections/Experience';
@@ -16,14 +15,11 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <a
-        href="#main"
-        className="ink-pill fixed top-3 left-3 z-50 -translate-y-20 px-4 py-2 text-sm focus:translate-y-0"
-      >
+      <a href="#main" className="btn btn-primary fixed top-3 left-3 z-50 -translate-y-20 focus:translate-y-0">
         Skip to content
       </a>
 
-      <Header />
+      <Header showWriting={hasPosts} />
       <main id="main">
         <Hero />
         <Experience />
@@ -32,9 +28,7 @@ export default function App() {
         <Blog posts={posts} />
         <Contact index={hasPosts ? '05' : '04'} />
       </main>
-      <Footer />
-
-      <SiteDock showWriting={hasPosts} />
+      <Footer showWriting={hasPosts} />
     </MotionConfig>
   );
 }

@@ -1,28 +1,25 @@
-import type { ReactNode } from 'react';
 import Reveal from '@ferion/ui/motion/Reveal.tsx';
+import type { ReactNode } from 'react';
 
 export interface SectionHeadingProps {
   id: string;
   index: string;
   label: string;
   intro?: string;
-  // the headline, with exactly one word wrapped in a .marker span
   children: ReactNode;
 }
 
+// stays in view beside its content on wide screens, so the reader always knows which section they are in
 export default function SectionHeading({ id, index, label, intro, children }: SectionHeadingProps) {
   return (
-    <Reveal className="mb-10 flex flex-col gap-4 sm:mb-14">
+    <Reveal className="flex flex-col gap-3 lg:sticky lg:top-24 lg:self-start">
       <span className="label">
-        {index} / {label}
+        {index} · {label}
       </span>
-      <h2
-        id={`${id}-heading`}
-        className="max-w-[20ch] text-[2.5rem] leading-[0.95] font-extrabold tracking-[-0.045em] text-balance sm:text-5xl lg:text-[4rem]"
-      >
+      <h2 id={`${id}-heading`} className="text-[1.75rem] leading-[1.15] font-semibold tracking-[-0.03em] text-balance">
         {children}
       </h2>
-      {intro && <p className="max-w-[60ch] text-lg leading-relaxed text-pretty text-body">{intro}</p>}
+      {intro && <p className="text-[15px] leading-relaxed text-pretty text-muted-foreground">{intro}</p>}
     </Reveal>
   );
 }

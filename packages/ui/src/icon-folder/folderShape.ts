@@ -1,6 +1,6 @@
 import { useEffect, useState, type RefObject } from 'react';
 
-const RADIUS = 6;
+const RADIUS = 3;
 const TAB_DEPTH = 24;
 const TAB_SLOPE = 46;
 

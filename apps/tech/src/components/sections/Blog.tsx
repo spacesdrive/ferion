@@ -15,10 +15,10 @@ export default function Blog({ posts }: BlogProps) {
   return (
     <Section id="blog">
       <SectionHeading id="blog" index="04" label="Writing">
-        Long <span className="marker">reads</span>.
+        Long reads
       </SectionHeading>
 
-      <div className="grid gap-7 md:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         {posts.map((post, index) => (
           <Reveal key={post.slug} delay={0.05 * (index % 2)} className="h-full">
             <BlogCard post={post} />

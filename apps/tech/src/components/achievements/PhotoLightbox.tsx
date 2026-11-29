@@ -31,29 +31,27 @@ export default function PhotoLightbox({ photo, onClose }: PhotoLightboxProps) {
         if (event.target === event.currentTarget) event.currentTarget.close();
       }}
       aria-label={photo ? photo.caption : 'Photo'}
-      className="m-auto max-h-none max-w-none bg-transparent p-4 backdrop:bg-[rgb(18_18_18/0.82)]"
+      className="m-auto max-h-none max-w-none bg-transparent p-4 backdrop:bg-black/80 backdrop:backdrop-blur-sm"
     >
       {photo && (
         <motion.figure
-          initial={{ opacity: 0, scale: 0.97 }}
+          initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.2, ease: 'easeOut' }}
-          className="relative m-0 bg-[#fbfaf7] p-3 pb-14 text-[#141413] sm:p-4 sm:pb-16"
+          className="relative m-0 flex flex-col gap-3"
         >
           <img
             src={photo.src}
             alt={photo.caption}
-            className="mono-img block max-h-[74dvh] w-auto max-w-[min(88vw,1080px)] object-contain"
+            className="mono-img block max-h-[78dvh] w-auto max-w-[min(90vw,1120px)] rounded-sm object-contain"
           />
-          <figcaption className="absolute inset-x-4 bottom-4 truncate text-center font-note text-2xl leading-none sm:bottom-5 sm:text-[28px]">
-            {photo.caption}
-          </figcaption>
+          <figcaption className="text-center text-sm text-white/80">{photo.caption}</figcaption>
           <button
             type="button"
             autoFocus
             onClick={() => dialogRef.current?.close()}
             aria-label="Close photo"
-            className="absolute -top-4 -right-4 grid size-10 place-items-center rounded-lg border-2 border-[#141413] bg-[#fbfaf7] shadow-[3px_3px_0_#141413] transition-transform hover:-translate-x-px hover:-translate-y-px"
+            className="absolute top-3 right-3 grid size-9 place-items-center rounded-sm bg-black/60 text-white transition-colors hover:bg-black/80"
           >
             <X className="size-4" aria-hidden="true" />
           </button>

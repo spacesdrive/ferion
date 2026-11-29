@@ -8,10 +8,10 @@ export default function Experience() {
   return (
     <Section id="experience">
       <SectionHeading id="experience" index="01" label="Experience">
-        Where I put in the <span className="marker">hours</span>.
+        Where I put in the hours
       </SectionHeading>
 
-      <div className="flex flex-col gap-7">
+      <div className="divide-y divide-rule border-y border-rule">
         {experience.map((item, index) => (
           <Reveal key={item.company} delay={0.05 * index}>
             <ExperienceItem item={item} />

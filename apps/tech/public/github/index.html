@@ -61,7 +61,7 @@
         background: var(--background) radial-gradient(var(--dot) 1.2px, transparent 1.3px) 0 0 / 28px 28px;
         color: var(--foreground);
         font-family:
-          'Bricolage Grotesque',
+          'Geist',
           ui-sans-serif,
           system-ui,
           -apple-system,
@@ -76,16 +76,15 @@
         align-items: center;
         gap: 1.25rem;
         padding: clamp(1.75rem, 6vw, 2.75rem);
-        border: 2px solid var(--line);
-        border-radius: 6px;
+        border: 1px solid var(--line);
+        border-radius: 3px;
         background: var(--card);
-        box-shadow: 6px 6px 0 var(--line);
         text-align: center;
       }
       img {
         width: 7rem;
         height: auto;
-        transform: rotate(-6deg);
+        border-radius: 999px;
       }
       .label {
         font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -96,12 +95,9 @@
       }
       h1 {
         font-size: clamp(2.25rem, 9vw, 3.25rem);
-        line-height: 0.95;
-        font-weight: 800;
-        letter-spacing: -0.045em;
-      }
-      .marker {
-        background: linear-gradient(transparent 58%, var(--marker) 58%, var(--marker) 92%, transparent 92%);
+        line-height: 1.05;
+        font-weight: 600;
+        letter-spacing: -0.03em;
       }
       p {
         max-width: 32ch;
@@ -113,24 +109,16 @@
         display: inline-flex;
         align-items: center;
         padding: 0.65rem 1.4rem;
-        border: 2px solid var(--line);
-        border-radius: 4px;
+        border: 1px solid var(--line);
+        border-radius: 2px;
         background: var(--foreground);
         color: var(--background);
-        font-weight: 700;
+        font-weight: 500;
         text-decoration: none;
-        box-shadow: 3px 3px 0 var(--line);
-        transition:
-          transform 0.15s,
-          box-shadow 0.15s;
+        transition: opacity 0.15s ease-out;
       }
       a:hover {
-        transform: translate(-1px, -1px);
-        box-shadow: 4px 4px 0 var(--line);
-      }
-      a:active {
-        transform: translate(2px, 2px);
-        box-shadow: 1px 1px 0 var(--line);
+        opacity: 0.85;
       }
       a:focus-visible {
         outline: 2px solid var(--foreground);
@@ -155,7 +143,7 @@
     <main>
       <img src="/icon-512.png" alt="" width="512" height="512" />
       <span class="label">GitHub / spacesdrive</span>
-      <h1>On my <span class="marker">GitHub</span>.</h1>
+      <h1>On my <span>GitHub</span>.</h1>
       <p>Taking you to my GitHub profile. If nothing happens, use the button below.</p>
       <a href="https://github.com/spacesdrive">Open github.com/spacesdrive</a>
     </main>
