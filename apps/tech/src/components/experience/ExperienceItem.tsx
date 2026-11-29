@@ -13,7 +13,7 @@ export default function ExperienceItem({ item }: ExperienceItemProps) {
     <article className="ink-card grid gap-6 p-6 sm:p-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-10">
       <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between gap-3">
-          <div className="grid size-14 place-items-center overflow-hidden rounded-2xl border-2 border-line bg-[#fffffc] p-2">
+          <div className="grid size-14 place-items-center overflow-hidden rounded-2xl border-2 border-line bg-[#fbfaf7] p-2">
             <img
               src={item.logo}
               alt=""

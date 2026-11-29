@@ -17,7 +17,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
     <article className="ink-card group flex h-full flex-col overflow-hidden">
       <div className="dot-paper relative flex h-40 items-center justify-center border-b-2 border-line bg-background">
         <span className="label absolute top-3.5 left-4">{project.category}</span>
-        <div className="grid size-[4.5rem] -rotate-3 place-items-center overflow-hidden rounded-2xl border-2 border-line bg-[#fffffc] p-2.5 shadow-[3px_3px_0_var(--line)] transition-transform duration-300 group-hover:rotate-0 motion-reduce:transition-none">
+        <div className="grid size-[4.5rem] -rotate-3 place-items-center overflow-hidden rounded-2xl border-2 border-line bg-[#fbfaf7] p-2.5 shadow-[3px_3px_0_var(--line)] transition-transform duration-300 group-hover:rotate-0 motion-reduce:transition-none">
           <img
             src={project.logo}
             alt=""

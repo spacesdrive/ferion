@@ -19,7 +19,7 @@ import Dock from './Dock';
 import DockItem from './DockItem';
 import DockSeparator from './DockSeparator';
 
-const THEME_COLORS = { light: '#f5f4f0', dark: '#121212' };
+const THEME_COLORS = { light: '#f6f5f1', dark: '#0f0e0d' };
 
 interface DockSection {
   id: string;

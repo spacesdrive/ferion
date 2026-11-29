@@ -38,7 +38,7 @@ export default function PhotoLightbox({ photo, onClose }: PhotoLightboxProps) {
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.2, ease: 'easeOut' }}
-          className="relative m-0 bg-[#fffffc] p-3 pb-14 text-[#121212] sm:p-4 sm:pb-16"
+          className="relative m-0 bg-[#fbfaf7] p-3 pb-14 text-[#141413] sm:p-4 sm:pb-16"
         >
           <img
             src={photo.src}
@@ -53,7 +53,7 @@ export default function PhotoLightbox({ photo, onClose }: PhotoLightboxProps) {
             autoFocus
             onClick={() => dialogRef.current?.close()}
             aria-label="Close photo"
-            className="absolute -top-4 -right-4 grid size-10 place-items-center rounded-lg border-2 border-[#121212] bg-[#fffffc] shadow-[3px_3px_0_#121212] transition-transform hover:-translate-x-px hover:-translate-y-px"
+            className="absolute -top-4 -right-4 grid size-10 place-items-center rounded-lg border-2 border-[#141413] bg-[#fbfaf7] shadow-[3px_3px_0_#141413] transition-transform hover:-translate-x-px hover:-translate-y-px"
           >
             <X className="size-4" aria-hidden="true" />
           </button>

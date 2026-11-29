@@ -54,15 +54,15 @@
   --color-pop-violet: #8b7cf6;
   --color-pop-green: #8ee07a;
 
-  /* tight corners everywhere: about half of Tailwind's defaults */
+  /* tight corners everywhere: about a third of Tailwind's defaults */
   --radius-xs: 0.0625rem;
   --radius-sm: 0.125rem;
-  --radius-md: 0.25rem;
-  --radius-lg: 0.375rem;
-  --radius-xl: 0.5rem;
-  --radius-2xl: 0.625rem;
-  --radius-3xl: 0.75rem;
-  --radius-4xl: 1rem;
+  --radius-md: 0.1875rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.3125rem;
+  --radius-2xl: 0.375rem;
+  --radius-3xl: 0.5rem;
+  --radius-4xl: 0.625rem;
 }
 
 /* paper and ink swap places, so every surface that uses them follows the theme */

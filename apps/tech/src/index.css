@@ -17,44 +17,44 @@
   --color-line: var(--line);
   --color-rule: var(--rule);
 
-  /* tight corners everywhere: about half of Tailwind's defaults */
+  /* tight corners everywhere: about a third of Tailwind's defaults */
   --radius-xs: 0.0625rem;
   --radius-sm: 0.125rem;
-  --radius-md: 0.25rem;
-  --radius-lg: 0.375rem;
-  --radius-xl: 0.5rem;
-  --radius-2xl: 0.625rem;
-  --radius-3xl: 0.75rem;
-  --radius-4xl: 1rem;
+  --radius-md: 0.1875rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.3125rem;
+  --radius-2xl: 0.375rem;
+  --radius-3xl: 0.5rem;
+  --radius-4xl: 0.625rem;
 }
 
 /* An `.inverse` surface takes the opposite theme's tokens, so a dark "cover"
    block on paper becomes a paper block on ink when the page is dark. */
 :root,
 .dark .inverse {
-  --background: #f5f4f0;
-  --foreground: #121212;
-  --card: #fffffc;
-  --body: #2a2a2a;
-  --muted-foreground: #5e5e5a;
-  --marker: #d9d8d3;
-  --line: #121212;
-  --rule: #d9d8d3;
-  --dot: rgb(18 18 18 / 0.16);
+  --background: #f6f5f1;
+  --foreground: #141413;
+  --card: #fbfaf7;
+  --body: #34322f;
+  --muted-foreground: #6b6862;
+  --marker: #e9e2d0;
+  --line: #d8d4cb;
+  --rule: #e4e1da;
+  --dot: rgb(20 20 19 / 0.07);
   color-scheme: light;
 }
 
 .dark,
 .inverse {
-  --background: #121212;
-  --foreground: #f5f4f0;
-  --card: #1e1e1d;
-  --body: #d9d8d3;
-  --muted-foreground: #b5b4af;
-  --marker: #3a3a38;
-  --line: #f5f4f0;
-  --rule: #3a3a38;
-  --dot: rgb(245 244 240 / 0.1);
+  --background: #0f0e0d;
+  --foreground: #edebe5;
+  --card: #181715;
+  --body: #cfccc4;
+  --muted-foreground: #8f8b83;
+  --marker: #3a3426;
+  --line: #2f2d29;
+  --rule: #252320;
+  --dot: rgb(237 235 229 / 0.05);
   color-scheme: dark;
 }
 
@@ -92,7 +92,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--line);
+    outline: 2px solid var(--foreground);
     outline-offset: 3px;
   }
 }

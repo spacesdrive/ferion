@@ -28,7 +28,7 @@ export default function Polaroid({
     <figure
       style={{ rotate: `${tilt}deg` }}
       className={cn(
-        'relative m-0 bg-[#fffffc] p-2.5 pb-11 text-[#121212] shadow-[0_8px_0_rgb(18_18_18/0.14)] sm:p-3 sm:pb-12',
+        'relative m-0 bg-[#fbfaf7] p-2.5 pb-11 text-[#141413] shadow-[0_8px_0_rgb(18_18_18/0.14)] sm:p-3 sm:pb-12',
         className,
       )}
     >

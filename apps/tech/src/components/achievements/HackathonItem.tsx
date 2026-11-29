@@ -31,7 +31,7 @@ export default function HackathonItem({ item, tilt, onOpenPhoto }: HackathonItem
           imageClassName="aspect-[16/10]"
           className="transition-[rotate] duration-300 group-hover:!rotate-0 motion-reduce:transition-none"
         />
-        <span className="absolute top-5 right-5 grid size-9 place-items-center rounded-lg border-2 border-[#121212] bg-[#fffffc] text-[#121212] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+        <span className="absolute top-5 right-5 grid size-9 place-items-center rounded-lg border-2 border-[#141413] bg-[#fbfaf7] text-[#141413] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
           <Maximize2 className="size-4" aria-hidden="true" />
         </span>
       </button>
