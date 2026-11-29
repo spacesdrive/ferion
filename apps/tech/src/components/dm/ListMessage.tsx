@@ -1,4 +1,5 @@
 import profile from '@/data/profile';
+import StreamText from './StreamText';
 
 export interface ListLine {
   from: 'them' | 'me';
@@ -9,10 +10,12 @@ export interface ListMessageProps {
   line: ListLine;
   muted: string;
   time: string;
+  // stream the text in, for replies that arrive while the visitor watches
+  stream?: boolean;
 }
 
 // one message the way LinkedIn and Reddit list them: avatar, name and time, then the text
-export default function ListMessage({ line, muted, time }: ListMessageProps) {
+export default function ListMessage({ line, muted, time, stream = false }: ListMessageProps) {
   const isMe = line.from === 'me';
   return (
     <>
@@ -28,7 +31,7 @@ export default function ListMessage({ line, muted, time }: ListMessageProps) {
             {time}
           </span>
         </span>
-        <span className="break-words whitespace-pre-wrap">{line.text}</span>
+        <span className="break-words whitespace-pre-wrap">{stream ? <StreamText text={line.text} /> : line.text}</span>
       </div>
     </>
   );

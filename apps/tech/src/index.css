@@ -368,6 +368,29 @@
     font-weight: 500;
   }
 
+  /* the AI-app status line: a light band sweeps through the letters while a reply is being written */
+  .shimmer-text {
+    background: linear-gradient(
+        90deg,
+        color-mix(in oklab, currentColor 40%, transparent) 0%,
+        color-mix(in oklab, currentColor 40%, transparent) 35%,
+        currentColor 50%,
+        color-mix(in oklab, currentColor 40%, transparent) 65%,
+        color-mix(in oklab, currentColor 40%, transparent) 100%
+      )
+      0 0 / 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer-sweep 1.6s linear infinite;
+  }
+
+  /* streamed words come into focus one after another, the way AI replies arrive */
+  .stream-word {
+    animation: stream-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--word) * 38ms);
+  }
+
   /* resize handles on the portrait: they grow under the pointer and while dragging */
   .frame-handle {
     position: absolute;
@@ -456,6 +479,37 @@
       animation: none;
       opacity: 1;
     }
+
+    .shimmer-text {
+      animation: none;
+      -webkit-text-fill-color: currentColor;
+    }
+
+    .stream-word {
+      animation: none;
+    }
+  }
+}
+
+@keyframes shimmer-sweep {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: 0% 0;
+  }
+}
+
+@keyframes stream-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
   }
 }
 
@@ -480,5 +534,53 @@
   to {
     opacity: 1;
     transform: scaleY(1);
+  }
+}
+
+/* thin scrollbars with a rounded thumb and no arrows, the same on every page and panel */
+:root {
+  --scroll-thumb: rgb(20 20 19 / 0.3);
+  --scroll-thumb-hover: rgb(20 20 19 / 0.55);
+}
+
+html.dark {
+  --scroll-thumb: rgb(237 235 229 / 0.28);
+  --scroll-thumb-hover: rgb(237 235 229 / 0.5);
+}
+
+/* Chrome, Edge and Safari: the WebKit parts allow a pill thumb and no arrow buttons */
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  /* the clear border insets the thumb, so it reads as a slim pill floating in the gutter */
+  ::-webkit-scrollbar-thumb {
+    min-height: 48px;
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: var(--scroll-thumb) padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scroll-thumb-hover);
+  }
+}
+
+/* Firefox: the standard properties, which it has always supported */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) transparent;
   }
 }

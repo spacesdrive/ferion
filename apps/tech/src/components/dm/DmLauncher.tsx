@@ -71,9 +71,13 @@ export default function DmLauncher() {
             transition={{ type: 'spring', stiffness: 380, damping: 32 }}
             className="fixed inset-0 z-[95] flex origin-bottom-right flex-col overflow-hidden bg-background sm:inset-auto sm:right-6 sm:bottom-24 sm:h-[min(44rem,calc(100dvh-8rem))] sm:w-[25rem] sm:rounded-[6px] sm:shadow-[0_30px_80px_-20px_rgb(0_0_0/0.35),0_0_0_1px_rgb(0_0_0/0.06)]"
           >
-            <div className="flex shrink-0 flex-col gap-2.5 border-b border-rule bg-background px-4 pt-[max(0.85rem,env(safe-area-inset-top))] pb-3">
-              <p className="label">Message me on</p>
-              <div role="tablist" aria-label="Platform" className="grid grid-cols-5 gap-1 rounded-[3px] bg-card p-1 ring-1 ring-rule">
+            <div className="flex shrink-0 items-center justify-between gap-3 border-b border-rule bg-background px-4 pt-[max(0.6rem,env(safe-area-inset-top))] pb-2.5">
+              <div className="flex min-w-0 flex-col leading-tight">
+                <span className="label text-[10px]">Message me on</span>
+                <span className="truncate text-sm font-semibold">{channel.label}</span>
+              </div>
+              {/* one ink tile slides between the icons, so the choice reads at a glance */}
+              <div role="tablist" aria-label="Platform" className="flex items-center gap-0.5">
                 {ORDER.map(id => {
                   const Icon = ICONS[id];
                   const isActive = id === channelId;
@@ -83,11 +87,19 @@ export default function DmLauncher() {
                       type="button"
                       role="tab"
                       aria-selected={isActive}
+                      aria-label={findChannel(id).label}
+                      title={findChannel(id).label}
                       onClick={() => setChannelId(id)}
-                      className={`flex flex-col items-center gap-1 rounded-[2px] py-2 text-[11px] font-medium transition-colors ${isActive ? 'bg-foreground text-background' : 'text-muted-foreground hover:bg-rule hover:text-foreground'}`}
+                      className={`relative grid size-9 place-items-center rounded-[3px] transition-colors duration-200 ${isActive ? 'text-background' : 'text-muted-foreground hover:text-foreground'}`}
                     >
-                      <Icon className="size-[18px]" aria-hidden="true" />
-                      {findChannel(id).label}
+                      {isActive && (
+                        <motion.span
+                          layoutId="dm-platform"
+                          className="absolute inset-0 rounded-[3px] bg-foreground"
+                          transition={{ type: 'spring', stiffness: 500, damping: 38 }}
+                        />
+                      )}
+                      <Icon className="relative size-4" aria-hidden="true" />
                     </button>
                   );
                 })}
