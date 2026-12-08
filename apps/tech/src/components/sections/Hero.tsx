@@ -87,7 +87,8 @@ export default function Hero() {
           <motion.p
             variants={RISE}
             aria-hidden="true"
-            className="text-[clamp(2.1rem,8.6vw,3.6rem)] leading-[1.08] font-semibold tracking-[-0.045em] lg:text-[clamp(3.4rem,4.7vw,6rem)]"
+            // raised so the teammate's cursor, drifting below this line, passes over the tagline instead of under it
+            className="relative z-10 text-[clamp(2.1rem,8.6vw,3.6rem)] leading-[1.08] font-semibold tracking-[-0.045em] lg:text-[clamp(3.4rem,4.7vw,6rem)]"
           >
             <RoleEditor roles={profile.roles} collaborator={EDITOR} />
           </motion.p>

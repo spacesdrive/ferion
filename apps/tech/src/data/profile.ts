@@ -7,7 +7,7 @@ const profile = {
   // the hero headline and the footer line
   tagline: 'I build backends, AI security tools and the automation that helps products grow',
   // shown as small chips under the hero text
-  roles: ['Backend Developer', 'Growth Expert', 'Otaku', 'Polyhistor'],
+  roles: ['Backend Developer', 'Growth Expert'],
   avatar,
 };
 
