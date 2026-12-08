@@ -15,7 +15,7 @@ const current = experience.find(item => item.end === null);
 
 // the two teammates in the "shared file": the same person wearing two hats
 const EDITOR = 'Ujjwal · Dev';
-const REVIEWER = 'Ujjwal · PM';
+const REVIEWER = 'Ujjwal';
 const REVIEW_NOTES = ['Ship it Friday?', 'Can we test this with users?', 'What does the data say?', 'Looks good to merge'];
 
 const EASE = [0.16, 1, 0.3, 1] as const;
