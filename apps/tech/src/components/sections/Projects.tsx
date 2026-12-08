@@ -25,12 +25,13 @@ export default function Projects() {
           Things I&apos;ve built
         </LeadHeading>
 
-        <div ref={areaRef} className="relative mt-16 flex flex-col gap-14 sm:mt-20 lg:gap-16">
+        {/* phones get narrower cards with more room between them, so each "Next" line has space to breathe */}
+        <div ref={areaRef} className="relative mt-16 flex flex-col gap-28 sm:mt-20 sm:gap-14 lg:gap-16">
           <FlowLines areaRef={areaRef} cardsRef={cardsRef} labels={NEXT_LABELS} />
           {projects.map((project, index) => (
             <Reveal
               key={project.title}
-              className={`relative w-full lg:w-[min(46rem,60%)] ${index % 2 === 1 ? 'lg:self-end' : 'lg:self-start'}`}
+              className={`relative w-[92%] self-center sm:w-full lg:w-[min(46rem,60%)] ${index % 2 === 1 ? 'lg:self-end' : 'lg:self-start'}`}
             >
               <ProjectCard
                 project={project}
