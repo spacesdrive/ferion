@@ -1,7 +1,5 @@
-// card images come from Pinterest pins; check each one's rights before relying on it
-//   modelWrecker  https://www.pinterest.com/pin/920001030159736817/ (a still of Marvel's Ultron)
-//   Luxe          https://www.pinterest.com/pin/277464027038979452/ (from uptodatewebdesign.com)
-//   KineTube      https://www.pinterest.com/pin/1110067008179422721/
+// modelWrecker, Luxe and KineTube use the artwork in public/Projects, resized and saved as WebP
+// Twiligent still comes from a Pinterest pin; check its rights before relying on it
 //   Twiligent     https://www.pinterest.com/pin/965599976383584966/
 import kinetubeImage from '@/assets/projects/kinetube.webp';
 import luxeImage from '@/assets/projects/luxe.webp';
@@ -48,7 +46,7 @@ const projects: Project[] = [
       'Stripe checkout and Cloudinary images',
     ],
     image: luxeImage,
-    imagePosition: '50% 40%',
+    imagePosition: '50% 35%',
     href: 'https://luxe.spacesdrive.cc',
   },
   {
@@ -62,7 +60,7 @@ const projects: Project[] = [
       'Pause, resume and download in batches',
     ],
     image: kinetubeImage,
-    imagePosition: '50% 50%',
+    imagePosition: '50% 35%',
     href: 'https://kinetube.ujjwal.fyi',
   },
   {
