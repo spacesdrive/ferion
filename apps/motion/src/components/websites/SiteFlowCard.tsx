@@ -22,17 +22,17 @@ export default function SiteFlowCard({ site, index, ref }: SiteFlowCardProps) {
       aria-label={`${site.name}: ${site.description}`}
       className="group relative grid w-full overflow-hidden rounded-3xl border border-line bg-card transition-[box-shadow,translate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-[0_28px_60px_-34px_rgb(0_0_0/0.35)] lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]"
     >
-      <div className="flex flex-col gap-6 p-6 sm:p-8">
+      <div className="flex flex-col gap-5 p-5 sm:gap-6 sm:p-8">
         <p className="font-mono text-xs tracking-[0.08em] text-muted uppercase">
           ({number}) / {site.category}
         </p>
 
         <div className="flex flex-col gap-2">
-          <h3 className="text-[1.75rem] leading-[1.1] font-medium tracking-[-0.03em]">{site.name}</h3>
-          <p className="text-[15px] leading-relaxed text-pretty text-muted">{site.description}</p>
+          <h3 className="text-[1.45rem] leading-[1.1] sm:text-[1.75rem] font-medium tracking-[-0.03em]">{site.name}</h3>
+          <p className="text-sm leading-relaxed sm:text-[15px] text-pretty text-muted">{site.description}</p>
         </div>
 
-        <ul className="flex flex-col gap-2.5 border-t border-line pt-5 text-sm sm:text-[15px]">
+        <ul className="flex flex-col gap-2 border-t border-line pt-4 text-[13.5px] sm:gap-2.5 sm:pt-5 sm:text-[15px]">
           {site.points.map(point => (
             <li key={point} className="flex items-center gap-2.5 sm:whitespace-nowrap">
               <Check className="size-3.5 shrink-0 text-sky" strokeWidth={2.5} aria-hidden="true" />
@@ -51,7 +51,7 @@ export default function SiteFlowCard({ site, index, ref }: SiteFlowCardProps) {
       </div>
 
       {/* the clip is filmed at 16:10, so its frame keeps that shape and nothing in it is ever cropped */}
-      <div className="flex items-center border-line bg-mist p-3 max-lg:border-t sm:p-5 lg:border-l">
+      <div className="flex items-center border-line bg-mist p-2.5 max-lg:border-t sm:p-5 lg:border-l">
         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl shadow-[0_18px_40px_-24px_rgb(0_0_0/0.4)] ring-1 ring-line transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.015]">
           <SiteClip base={site.clip} name={site.name} />
         </div>

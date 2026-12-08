@@ -15,12 +15,13 @@ export default function SiteFlow({ sites }: SiteFlowProps) {
   const labels = sites.slice(1).map(site => `Next: ${site.name}`);
 
   return (
-    <div ref={areaRef} className="relative mt-14 flex flex-col gap-24 lg:gap-36">
+    // phones get narrower cards with more room between them, so each "Next" line has space to breathe
+    <div ref={areaRef} className="relative mt-14 flex flex-col gap-32 sm:gap-24 lg:gap-36">
       <FlowLines areaRef={areaRef} cardsRef={cardsRef} labels={labels} />
       {sites.map((site, index) => (
         <Reveal
           key={site.slug}
-          className={`relative w-full lg:w-[min(66rem,80%)] ${index % 2 === 1 ? 'lg:self-end' : 'lg:self-start'}`}
+          className={`relative w-[92%] self-center sm:w-full lg:w-[min(66rem,80%)] ${index % 2 === 1 ? 'lg:self-end' : 'lg:self-start'}`}
         >
           <SiteFlowCard
             site={site}
